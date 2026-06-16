@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WeBuild - Bürger-Dashboard</title>
+  <link rel="icon" href="./assets/logo.png" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            wb: {
+              primary: '#1E4E79',
+              primary2: '#2E6AA3',
+              ink: '#0B1B2B',
+              soft: '#EEF5FB',
+              ring: '#93C5FD'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    .no-select { user-select: none; -webkit-user-select: none; }
+    .fade-in { animation: fadeIn 0.3s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    body { overflow-x: hidden; }
+    #map { height: 52vh; min-height: 360px; max-height: 560px; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .hide-scrollbar::-webkit-scrollbar { display: none; }
+    .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-800">
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="closeDetail()">
+          <div class="w-10 h-10 rounded-xl bg-wb-soft border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+            <img src="./assets/logo.png" alt="WeBuild" class="w-9 h-9 object-contain" />
+          </div>
+          <span class="font-extrabold text-lg md:text-xl tracking-tight truncate text-wb-ink">
+            <span id="app-name">WeBuild</span>
+            <span id="location-name" class="text-wb-primary2 font-semibold text-base"></span>
+          </span>
+        </div>
+        <div class="flex gap-2 md:gap-3">
+          <button id="modeToggleBtn" onclick="toggleMode()"
+            class="text-sm font-semibold bg-white text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-50 flex items-center gap-2 border border-slate-200">
+            <span id="modeToggleIcon" class="text-base">🏛️</span>
+            <span id="modeToggleLabel" class="hidden md:inline">Verwaltung</span>
+          </button>
+          <button onclick="readAloud()"
+            class="text-sm font-medium bg-wb-soft text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-1 border border-slate-200">
+            🔊 <span class="hidden md:inline">Vorlesen</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div id="admin-view" class="hidden fade-in">
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 md:p-6">
+        <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div>
+            <h1 class="text-2xl font-bold text-slate-900">Verwaltungsansicht (Demo)</h1>
+            <p class="text-slate-500 text-sm mt-1">
+              Hier kann man sehen, wie neue Projektdaten eingegeben werden könnten. Änderungen werden nur im Browser gehalten.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="addAdminRow()"
+              class="text-sm font-semibold bg-wb-primary text-white rounded-xl px-4 py-2.5 hover:bg-wb-primary2">
+              + Neues Projekt
+            </button>
+            <button onclick="copyExportJson()"
+              class="text-sm font-semibold bg-white border border-slate-200 rounded-xl px-4 py-2.5 hover:bg-slate-50">
+              JSON exportieren (Copy)
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 overflow-x-auto border border-slate-200 rounded-2xl">
+          <table class="min-w-full text-sm">
+            <thead class="bg-slate-50">
+              <tr id="adminTableHead"></tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+
+        <div class="mt-4 text-sm text-slate-600">
+          Tipp: Für Pins auf der Karte <span class="font-mono">lat</span> und <span class="font-mono">lng</span> setzen.
+        </div>
+      </div>
+    </div>
+
+    <div id="dashboard-view" class="fade-in">
+      <div class="mb-4">
+        <h1 class="text-2xl font-bold text-slate-900">Stadtentwicklungsprojekte</h1>
+        <p class="text-slate-500 text-sm mt-1">
+          Karte, Projektliste und Details · <span id="mapResultCount"></span>
+        </p>
+
+        <div class="mt-4 w-full space-y-2">
+          <label class="w-full relative block">
+            <span class="sr-only">Suche</span>
+            <input id="search"
+              class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="Suche: Titel, Adresse, Kategorie, Status …" />
+          </label>
+          <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <select id="statusFilter"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              aria-label="Projektstatus">
+              <option value="">Alle Status</option>
+            </select>
+            <select id="typeFilter"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              aria-label="Art des Projektes">
+              <option value="">Alle Arten</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+        <div id="map"></div>
+      </div>
+      <p class="mt-2 text-xs text-slate-500 text-center">
+        ● grün = weit fortgeschritten · ● gelb = in Arbeit · ● rot = früher Stand
+      </p>
+
+      <section class="mt-8">
+        <div class="flex items-center justify-between">
+          <h2 class="text-lg font-semibold text-slate-900">Projekte</h2>
+          <div id="resultCount" class="text-sm text-slate-500"></div>
+        </div>
+        <div id="projectList" class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5">
+          <div class="font-semibold">Bürger-Vorschlag einreichen</div>
+          <div class="text-xs text-slate-500 mt-1">Neue Bauvorhaben oder Verbesserungen an die Stadtverwaltung melden.</div>
+
+          <div class="mt-3 grid grid-cols-1 gap-2">
+            <input id="citizenAddress" type="text"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="Genaue Adresse / Ort" />
+            <input id="citizenPurpose" type="text"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="Zweck (z. B. Verkehrssicherheit, Spielplatz, Radweg)" />
+            <input id="citizenType" type="text"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="Art des Vorhabens (z. B. Straße, Schule, Grünfläche)" />
+            <textarea id="citizenDescription"
+              class="w-full min-h-[90px] rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="Beschreibung: Was soll umgesetzt werden und warum?"></textarea>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="citizenContactEmail" type="email"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+                placeholder="Kontakt E-Mail (optional)" />
+              <input id="citizenContactPhone" type="text"
+                class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+                placeholder="Kontakt Telefon (optional)" />
+            </div>
+            <select id="citizenPriority"
+              class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring">
+              <option value="">Priorität (optional)</option>
+              <option value="niedrig">Niedrig</option>
+              <option value="mittel">Mittel</option>
+              <option value="hoch">Hoch</option>
+            </select>
+            <button onclick="submitCitizenProposal()"
+              class="text-sm font-semibold bg-wb-primary text-white rounded-xl px-3 py-2 hover:bg-wb-primary2">
+              An Stadtverwaltung senden
+            </button>
+          </div>
+
+          <div id="citizenProposalFeedback" class="mt-2 text-xs text-slate-500"></div>
+          <div class="mt-4">
+            <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Zuletzt eingereicht</div>
+            <div id="citizenProposalList" class="mt-2 space-y-2"></div>
+          </div>
+        </section>
+
+        <section class="bg-white border border-slate-200 rounded-2xl p-4 md:p-5">
+          <div class="font-semibold">KI-Chat</div>
+          <div class="text-xs text-slate-500 mt-1">Fragen zur App, Funktionen oder Projektdaten? Öffne den Chat über das Symbol unten rechts auf der Seite.</div>
+        </section>
+      </div>
+    </div>
+
+    <div id="detail-view" class="hidden">
+      <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+        <div class="p-4 md:p-6 border-b border-slate-200 flex items-start justify-between gap-4">
+          <div>
+            <div class="text-sm text-slate-500" id="detail-meta"></div>
+            <div class="text-2xl font-bold mt-1" id="detail-title"></div>
+            <div class="text-sm text-slate-600 mt-2" id="detail-address"></div>
+          </div>
+          <button onclick="closeDetail()" class="text-sm font-medium text-slate-600 hover:text-wb-primary2">Zurück</button>
+        </div>
+        <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="md:col-span-2">
+            <div id="detail-image-wrap" class="relative rounded-xl overflow-hidden border border-slate-200 bg-slate-100 h-56 md:h-72">
+              <img id="detail-image" class="absolute inset-0 w-full h-full object-cover" alt="" />
+
+              <div id="ba-layer" class="hidden absolute inset-0">
+                <img id="baAfter" class="absolute inset-0 w-full h-full object-cover" alt="" />
+                <div id="baClip" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+                  <img id="baBefore" class="absolute inset-0 w-full h-full object-cover" alt="" />
+                </div>
+                <div id="baDivider" class="absolute top-0 bottom-0 w-0.5 bg-white/90 shadow-sm pointer-events-none z-10" style="left: 50%;"></div>
+                <div id="baHandle" class="absolute top-0 bottom-0 z-20 cursor-ew-resize touch-none" style="left: 50%;" aria-hidden="true">
+                  <button id="baHandleBtn" type="button"
+                    class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white/95 border border-slate-200 shadow-md flex items-center justify-center text-wb-primary2 hover:bg-white transition-colors"
+                    aria-label="Vorher/Nachher-Vergleich verschieben">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 7l-4 4 4 4"/><path d="M16 7l4 4-4 4"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <button id="milestone-prev-btn" type="button" onclick="navigateMilestone(-1)"
+                class="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:bg-white hover:text-wb-primary2 transition-colors hidden"
+                aria-label="Vorherige Etappe">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button id="milestone-next-btn" type="button" onclick="navigateMilestone(1)"
+                class="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:bg-white hover:text-wb-primary2 transition-colors hidden"
+                aria-label="Nächste Etappe">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+              <div id="milestone-counter" class="absolute bottom-2 right-2 z-30 px-2 py-0.5 rounded-full bg-black/50 text-white text-[11px] font-medium hidden"></div>
+            </div>
+            <div id="milestone-caption" class="mt-2 text-xs text-slate-500"></div>
+
+            <div id="milestone-panel" class="mt-4">
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <div class="font-semibold">Zeitstrahl</div>
+                  <div class="text-xs text-slate-500 mt-1">Klicke eine Etappe – Bild & Text wechseln.</div>
+                </div>
+                <div class="text-xs text-slate-500">↔ scroll</div>
+              </div>
+
+              <div class="mt-3 relative">
+                <div class="absolute left-0 right-0 top-[18px] h-[3px] rounded-full bg-gradient-to-r from-wb-primary2 via-sky-300 to-emerald-200 opacity-60"></div>
+                <div class="absolute left-0 right-0 top-[18px] h-[3px] rounded-full opacity-50 blur-md bg-gradient-to-r from-wb-primary2 via-sky-300 to-emerald-200"></div>
+
+                <div id="detail-milestones"
+                  class="relative flex items-stretch justify-center gap-3 overflow-x-auto py-2 px-2 hide-scrollbar snap-x snap-mandatory"></div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              <div>
+                <div class="font-semibold">Kurzbeschreibung</div>
+                <div class="text-sm text-slate-700 mt-1" id="detail-short"></div>
+              </div>
+              <div>
+                <div class="font-semibold">Warum?</div>
+                <div class="text-sm text-slate-700 mt-1" id="detail-why"></div>
+              </div>
+              <div>
+                <div class="font-semibold">Verkehr / Einschränkungen</div>
+                <div class="text-sm text-slate-700 mt-1" id="detail-traffic"></div>
+              </div>
+            </div>
+          </div>
+          <div class="md:col-span-1">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="flex items-center justify-between gap-3">
+                <div class="font-semibold">Infos</div>
+                <button id="detail-fav-btn" onclick="toggleFavorite(activeProjectId)"
+                  class="text-sm font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-white hover:bg-slate-100"></button>
+              </div>
+              <div class="mt-3 space-y-2 text-sm">
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Status</span><span id="detail-status" class="font-medium"></span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Kategorie</span><span id="detail-category" class="font-medium"></span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Budget</span><span id="detail-budget" class="font-medium"></span></div>
+                <div class="flex justify-between gap-3"><span class="text-slate-500">Zeitraum</span><span id="detail-dates" class="font-medium"></span></div>
+              </div>
+              <div class="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+                <div class="text-xs font-semibold uppercase tracking-wide text-slate-500">Budget-Aufschlüsselung</div>
+                <div id="detail-budget-breakdown" class="mt-2 space-y-2"></div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200">
+                <div class="font-semibold">Ausführende Gewerke</div>
+                <div id="detail-trades" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200">
+                <div class="font-semibold">Beteiligte Unternehmen</div>
+                <div class="text-xs text-slate-500 mt-1">Klicke auf einen Namen für Details.</div>
+                <div id="detail-companies-list" class="mt-3 space-y-2"></div>
+                <div id="detail-company-card" class="mt-3 rounded-xl border border-slate-200 bg-white p-3"></div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200">
+                <div class="font-semibold">Projekt-Updates abonnieren</div>
+                <div class="text-xs text-slate-500 mt-1">E-Mail oder Telefonnummer eingeben und bei Änderungen informiert werden.</div>
+
+                <div class="mt-3 grid grid-cols-1 gap-2">
+                  <input id="notifyInput" type="text"
+                    class="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+                    placeholder="E-Mail oder Telefonnummer" />
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="subscribeToProject('email')"
+                      class="text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 hover:bg-wb-soft">
+                      Per E-Mail
+                    </button>
+                    <button onclick="subscribeToProject('sms')"
+                      class="text-sm font-semibold bg-white border border-slate-200 rounded-xl px-3 py-2 hover:bg-wb-soft">
+                      Per SMS
+                    </button>
+                  </div>
+                </div>
+
+                <div id="notifyFeedback" class="mt-2 text-xs text-slate-500"></div>
+                <div id="notifyList" class="mt-3 space-y-2"></div>
+              </div>
+              <div class="mt-4 pt-4 border-t border-slate-200">
+                <button onclick="closeDetailAndFocusMap()"
+                  class="w-full text-sm font-semibold bg-wb-primary text-white rounded-xl py-2.5 hover:bg-wb-primary2">
+                  Zurück zur Karte
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let APP_MODE = 'citizen'; // 'citizen' | 'admin'
+    let DATA = null;
+    let TABLE_ROWS = [];
+    let PROJECTS = [];
+    let activeProjectId = null;
+    let activeMilestoneKeyByProject = new Map(); // projectId -> milestoneKey
+    let activeCompanyByProject = new Map(); // projectId -> companyId
+    let map = null;
+    let markersById = new Map();
+
+    const FAVORITES_KEY = 'webuild:favorites:v1';
+    const SUBSCRIPTIONS_KEY = 'webuild:subscriptions:v1';
+    const PROPOSALS_KEY = 'webuild:citizen-proposals:v1';
+
+    function getFavorites() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setFavorites(ids) {
+      localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids.slice(0, 3)));
+    }
+
+    function isFavorite(id) {
+      return getFavorites().includes(id);
+    }
+
+    function getSubscriptions() {
+      try {
+        const raw = localStorage.getItem(SUBSCRIPTIONS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setSubscriptions(subs) {
+      localStorage.setItem(SUBSCRIPTIONS_KEY, JSON.stringify(subs));
+    }
+
+    function getCitizenProposals() {
+      try {
+        const raw = localStorage.getItem(PROPOSALS_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setCitizenProposals(items) {
+      localStorage.setItem(PROPOSALS_KEY, JSON.stringify(items));
+    }
+
+    function toggleFavorite(id) {
+      if (!id) return;
+      const favs = getFavorites();
+      const idx = favs.indexOf(id);
+      if (idx >= 0) favs.splice(idx, 1);
+      else {
+        if (favs.length >= 3) favs.pop();
+        favs.unshift(id);
+      }
+      setFavorites(favs);
+      render();
+      if (activeProjectId) openDetail(activeProjectId, { scroll: false });
+    }
+
+    function formatEUR(value) {
+      if (value === null || value === undefined || value === '') return '—';
+      const num = Number(value);
+      if (!Number.isFinite(num)) return String(value);
+      return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(num);
+    }
+
+    function safeText(v) {
+      return (v === null || v === undefined) ? '' : String(v);
+    }
+
+    function projectFromRow(row) {
+      return {
+        id: safeText(row.id).trim(),
+        icon: safeText(row.icon || '🏗️'),
+        title: safeText(row.title),
+        projectType: safeText(row.projectType),
+        category: safeText(row.category),
+        progress: safeText(row.progress).toLowerCase(),
+        status: safeText(row.status),
+        address: safeText(row.address),
+        lat: (row.lat === null || row.lat === undefined || row.lat === '') ? null : Number(row.lat),
+        lng: (row.lng === null || row.lng === undefined || row.lng === '') ? null : Number(row.lng),
+        budgetEUR: (row.budgetEUR === null || row.budgetEUR === undefined || row.budgetEUR === '') ? null : Number(row.budgetEUR),
+        budgetBreakdown: Array.isArray(row.budgetBreakdown) ? row.budgetBreakdown.map(b => ({
+          label: safeText(b?.label || ''),
+          amount: (b?.amount === null || b?.amount === undefined || b?.amount === '') ? null : Number(b.amount),
+          note: safeText(b?.note || '')
+        })).filter(b => b.label || b.amount !== null) : [],
+        start: safeText(row.start),
+        end: safeText(row.end),
+        short: safeText(row.short),
+        why: safeText(row.why),
+        traffic: safeText(row.traffic),
+        trades: Array.isArray(row.trades) ? row.trades.map(safeText) : [],
+        companies: Array.isArray(row.companies) ? row.companies.map(c => ({
+          id: safeText(c?.id || ''),
+          name: safeText(c?.name || ''),
+          ceo: safeText(c?.ceo || ''),
+          address: safeText(c?.address || ''),
+          local: Boolean(c?.local),
+          services: Array.isArray(c?.services) ? c.services.map(safeText) : [],
+          about: safeText(c?.about || ''),
+          contact: safeText(c?.contact || '')
+        })).filter(c => c.id || c.name) : [],
+        image: safeText(row.image),
+        beforeImage: safeText(row.beforeImage),
+        afterImage: safeText(row.afterImage),
+        milestones: Array.isArray(row.milestones) ? row.milestones.map(m => ({
+          key: safeText(m?.key || ''),
+          date: safeText(m?.date || ''),
+          title: safeText(m?.title || ''),
+          text: safeText(m?.text || ''),
+          image: safeText(m?.image || '')
+        })).filter(m => m.key || m.title || m.date) : []
+      };
+    }
+
+    function toggleMap() {}
+
+    function setMode(mode) {
+      APP_MODE = mode;
+      const isAdmin = APP_MODE === 'admin';
+
+      // top-right toggle label/icon
+      document.getElementById('modeToggleIcon').textContent = isAdmin ? '👥' : '🏛️';
+      document.getElementById('modeToggleLabel').textContent = isAdmin ? 'Bürger' : 'Verwaltung';
+
+      // panels
+      document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
+
+      // citizen views
+      document.getElementById('dashboard-view').classList.toggle('hidden', isAdmin || !!activeProjectId);
+      document.getElementById('detail-view').classList.toggle('hidden', isAdmin || !activeProjectId);
+
+      if (isAdmin) {
+        window.speechSynthesis?.cancel?.();
+        renderAdmin();
+      } else {
+        render();
+        ensureMap();
+        setTimeout(() => map && map.invalidateSize(), 50);
+      }
+    }
+
+    function toggleMode() {
+      setMode(APP_MODE === 'citizen' ? 'admin' : 'citizen');
+    }
+
+    function closeDetail() {
+      activeProjectId = null;
+      document.getElementById('detail-view').classList.add('hidden');
+      if (APP_MODE === 'citizen') {
+        document.getElementById('dashboard-view').classList.remove('hidden');
+        setTimeout(() => map && map.invalidateSize(), 50);
+      }
+      window.speechSynthesis?.cancel?.();
+    }
+
+    function closeDetailAndFocusMap() {
+      const id = activeProjectId;
+      closeDetail();
+      if (id) setTimeout(() => focusOnMap(id), 100);
+    }
+
+    function openDetail(id, opts = { scroll: true }) {
+      if (APP_MODE !== 'citizen') return;
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      activeProjectId = id;
+
+      document.getElementById('dashboard-view').classList.add('hidden');
+      document.getElementById('detail-view').classList.remove('hidden');
+
+      document.getElementById('detail-meta').textContent = `${p.icon} ${p.category || '—'} • ${p.status || '—'}`;
+      document.getElementById('detail-title').textContent = p.title || '—';
+      document.getElementById('detail-address').textContent = p.address || '—';
+
+      // pick active milestone (default: first)
+      if (p.milestones?.length) {
+        const curKey = activeMilestoneKeyByProject.get(p.id);
+        const firstKey = (p.milestones[0]?.key || '').trim();
+        const effectiveKey = curKey || firstKey || `${p.id}:m0`;
+        activeMilestoneKeyByProject.set(p.id, effectiveKey);
+      }
+
+      renderMilestones(p);
+      renderMilestoneMedia(p);
+      renderCompanies(p);
+      renderSubscriptions(p);
+
+      document.getElementById('detail-short').textContent = p.short || '—';
+      document.getElementById('detail-why').textContent = p.why || '—';
+      document.getElementById('detail-traffic').textContent = p.traffic || '—';
+
+      document.getElementById('detail-status').textContent = p.status || '—';
+      document.getElementById('detail-category').textContent = p.category || '—';
+      document.getElementById('detail-budget').textContent = formatEUR(p.budgetEUR);
+      renderBudgetBreakdown(p);
+      const dates = [p.start, p.end].filter(Boolean).join(' → ');
+      document.getElementById('detail-dates').textContent = dates || '—';
+
+      const tradesWrap = document.getElementById('detail-trades');
+      tradesWrap.innerHTML = '';
+      (p.trades?.length ? p.trades : ['—']).forEach(t => {
+        const el = document.createElement('span');
+        el.className = 'text-xs font-semibold px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700';
+        el.textContent = t;
+        tradesWrap.appendChild(el);
+      });
+
+      const favBtn = document.getElementById('detail-fav-btn');
+      favBtn.textContent = isFavorite(id) ? '★ Entfernen' : '☆ Favorit';
+
+      if (opts.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getActiveMilestone(p) {
+      if (!p?.milestones?.length) return null;
+      const key = activeMilestoneKeyByProject.get(p.id);
+      if (!key) return p.milestones[0] || null;
+      return p.milestones.find(m => (m.key || '') === key) || p.milestones[0] || null;
+    }
+
+    function hasBeforeAfter(p) {
+      const before = (p?.beforeImage || '').trim();
+      const after = (p?.afterImage || '').trim();
+      return before && after && before !== after;
+    }
+
+    function renderMilestoneMedia(p) {
+      const img = document.getElementById('detail-image');
+      const baLayer = document.getElementById('ba-layer');
+      const cap = document.getElementById('milestone-caption');
+      const prevBtn = document.getElementById('milestone-prev-btn');
+      const nextBtn = document.getElementById('milestone-next-btn');
+      const counter = document.getElementById('milestone-counter');
+
+      const milestones = p.milestones || [];
+      const ms = getActiveMilestone(p);
+      const baMode = hasBeforeAfter(p);
+
+      if (baMode) {
+        const beforeEl = document.getElementById('baBefore');
+        const afterEl = document.getElementById('baAfter');
+        beforeEl.src = p.beforeImage.trim();
+        afterEl.src = p.afterImage.trim();
+        beforeEl.alt = `${p.title} (Vorher)`;
+        afterEl.alt = `${p.title} (Nachher)`;
+        baLayer.classList.remove('hidden');
+        img.classList.add('hidden');
+        onBeforeAfterChange(50);
+      } else {
+        baLayer?.classList.add('hidden');
+        img.classList.remove('hidden');
+        const src = ms?.image || p.image || '';
+        if (src) {
+          img.src = src;
+          img.alt = p.title || '';
+        } else {
+          img.removeAttribute('src');
+          img.alt = '';
+        }
+      }
+
+      if (ms) {
+        const parts = [ms.date, ms.title].filter(Boolean);
+        const baHint = baMode ? ' · Ziehe das Icon auf dem Bild für Vorher/Nachher' : '';
+        cap.textContent = parts.length ? `Etappe: ${parts.join(' – ')}${baHint}` : (baMode ? 'Ziehe das Icon auf dem Bild für Vorher/Nachher' : '');
+      } else {
+        cap.textContent = baMode ? 'Ziehe das Icon auf dem Bild für Vorher/Nachher' : '';
+      }
+
+      const showNav = milestones.length > 1;
+      const activeKey = ms?.key || '';
+      const activeIdx = milestones.findIndex(m => (m.key || '') === activeKey);
+
+      if (prevBtn) {
+        prevBtn.classList.toggle('hidden', !showNav);
+        prevBtn.disabled = !showNav || activeIdx <= 0;
+        prevBtn.classList.toggle('opacity-40', prevBtn.disabled);
+        prevBtn.classList.toggle('pointer-events-none', prevBtn.disabled);
+      }
+      if (nextBtn) {
+        nextBtn.classList.toggle('hidden', !showNav);
+        nextBtn.disabled = !showNav || activeIdx >= milestones.length - 1;
+        nextBtn.classList.toggle('opacity-40', nextBtn.disabled);
+        nextBtn.classList.toggle('pointer-events-none', nextBtn.disabled);
+      }
+      if (counter) {
+        if (showNav && activeIdx >= 0) {
+          counter.textContent = `${activeIdx + 1} / ${milestones.length}`;
+          counter.classList.remove('hidden');
+        } else {
+          counter.classList.add('hidden');
+        }
+      }
+    }
+
+    function navigateMilestone(delta) {
+      if (!activeProjectId) return;
+      const p = PROJECTS.find(x => x.id === activeProjectId);
+      if (!p?.milestones?.length) return;
+
+      const milestones = p.milestones;
+      const active = getActiveMilestone(p);
+      const activeKey = active?.key || '';
+      let idx = milestones.findIndex(m => (m.key || '') === activeKey);
+      if (idx < 0) idx = 0;
+
+      const nextIdx = idx + delta;
+      if (nextIdx < 0 || nextIdx >= milestones.length) return;
+
+      const next = milestones[nextIdx];
+      const key = (next.key || '').trim() || `${p.id}:m${nextIdx}`;
+      selectMilestone(p.id, key);
+    }
+
+    function onBeforeAfterChange(value) {
+      const v = Math.max(0, Math.min(100, Number(value)));
+      const clip = document.getElementById('baClip');
+      const handle = document.getElementById('baHandle');
+      const divider = document.getElementById('baDivider');
+
+      if (clip) clip.style.width = `${v}%`;
+      if (handle) handle.style.left = `${v}%`;
+      if (divider) divider.style.left = `${v}%`;
+    }
+
+    let baDragging = false;
+
+    function initBeforeAfterDrag() {
+      const wrap = document.getElementById('detail-image-wrap');
+      const handle = document.getElementById('baHandle');
+      const handleBtn = document.getElementById('baHandleBtn');
+      if (!wrap || !handle || wrap.dataset.baInit) return;
+      wrap.dataset.baInit = '1';
+
+      const setFromClientX = (clientX) => {
+        if (document.getElementById('ba-layer')?.classList.contains('hidden')) return;
+        const rect = wrap.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        onBeforeAfterChange(pct);
+      };
+
+      const startDrag = (e) => {
+        if (document.getElementById('ba-layer')?.classList.contains('hidden')) return;
+        baDragging = true;
+        e.preventDefault();
+      };
+
+      const onMove = (e) => {
+        if (!baDragging) return;
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        setFromClientX(x);
+        e.preventDefault();
+      };
+
+      const endDrag = () => { baDragging = false; };
+
+      handle.addEventListener('mousedown', startDrag);
+      handle.addEventListener('touchstart', startDrag, { passive: false });
+      if (handleBtn) {
+        handleBtn.addEventListener('mousedown', startDrag);
+        handleBtn.addEventListener('touchstart', startDrag, { passive: false });
+      }
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', endDrag);
+      window.addEventListener('touchend', endDrag);
+
+      wrap.addEventListener('click', (e) => {
+        if (document.getElementById('ba-layer')?.classList.contains('hidden')) return;
+        if (e.target.closest('#milestone-prev-btn, #milestone-next-btn, #baHandle, #baHandleBtn')) return;
+        setFromClientX(e.clientX);
+      });
+    }
+
+    function getActiveCompany(p) {
+      if (!p?.companies?.length) return null;
+      const key = activeCompanyByProject.get(p.id);
+      if (!key) return p.companies[0] || null;
+      return p.companies.find(c => c.id === key) || p.companies[0] || null;
+    }
+
+    function selectCompany(projectId, companyId) {
+      activeCompanyByProject.set(projectId, companyId);
+      const p = PROJECTS.find(x => x.id === projectId);
+      if (!p) return;
+      renderCompanies(p);
+    }
+
+    function renderCompanies(p) {
+      const list = document.getElementById('detail-companies-list');
+      const card = document.getElementById('detail-company-card');
+      if (!list || !card) return;
+
+      list.innerHTML = '';
+      const companies = p.companies || [];
+      if (!companies.length) {
+        card.innerHTML = '<div class="text-sm text-slate-500">Keine Unternehmensdaten hinterlegt.</div>';
+        return;
+      }
+
+      const firstId = companies[0]?.id || '';
+      const activeId = activeCompanyByProject.get(p.id) || firstId;
+      activeCompanyByProject.set(p.id, activeId);
+
+      companies.forEach((c, idx) => {
+        const cid = c.id || `${p.id}:c${idx}`;
+        if (!c.id) c.id = cid;
+        const isActive = cid === activeCompanyByProject.get(p.id);
+        const btn = document.createElement('button');
+        btn.className = `w-full text-left px-3 py-2 rounded-xl border ${
+          isActive ? 'border-wb-primary2 bg-wb-soft' : 'border-slate-200 bg-white hover:bg-slate-50'
+        }`;
+        btn.onclick = () => selectCompany(p.id, cid);
+        btn.innerHTML = `
+          <div class="font-semibold text-sm truncate">${escapeHtml(c.name || 'Unternehmen')}</div>
+          <div class="text-xs text-slate-500">${c.local ? 'Ortsansässig' : 'Nicht ortsansässig'}</div>
+        `;
+        list.appendChild(btn);
+      });
+
+      const active = getActiveCompany(p);
+      if (!active) return;
+      const services = (active.services?.length ? active.services : ['—'])
+        .map(s => `<span class="text-xs font-semibold px-2 py-1 rounded-full bg-white border border-slate-200 text-slate-700">${escapeHtml(s)}</span>`)
+        .join('');
+
+      card.innerHTML = `
+        <div class="space-y-2 text-sm">
+          <div><span class="text-slate-500">Unternehmen:</span> <span class="font-semibold">${escapeHtml(active.name || '—')}</span></div>
+          <div><span class="text-slate-500">Geschäftsführer:</span> <span class="font-medium">${escapeHtml(active.ceo || '—')}</span></div>
+          <div><span class="text-slate-500">Adresse:</span> <span class="font-medium">${escapeHtml(active.address || '—')}</span></div>
+          <div><span class="text-slate-500">Ortsansässig:</span> <span class="font-medium">${active.local ? 'Ja' : 'Nein'}</span></div>
+          <div><span class="text-slate-500">Kontakt:</span> <span class="font-medium">${escapeHtml(active.contact || '—')}</span></div>
+          <div><span class="text-slate-500">Kurzprofil:</span> <span class="font-medium">${escapeHtml(active.about || '—')}</span></div>
+        </div>
+        <div class="mt-3 flex flex-wrap gap-2">${services}</div>
+      `;
+    }
+
+    function maskContact(value, channel) {
+      const v = String(value || '');
+      if (!v) return '—';
+      if (channel === 'email') {
+        const [left, right = ''] = v.split('@');
+        if (!right) return v;
+        const keep = left.slice(0, 2);
+        return `${keep}${'*'.repeat(Math.max(1, left.length - keep.length))}@${right}`;
+      }
+      const last = v.replace(/\s+/g, '').slice(-4);
+      return `***${last}`;
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    }
+
+    function isValidPhone(v) {
+      const cleaned = v.replace(/[^\d+]/g, '');
+      return /^\+?\d{7,15}$/.test(cleaned);
+    }
+
+    function setNotifyFeedback(text, isError = false) {
+      const el = document.getElementById('notifyFeedback');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = `mt-2 text-xs ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+    }
+
+    function subscribeToProject(channel) {
+      if (!activeProjectId) return;
+      const input = document.getElementById('notifyInput');
+      if (!input) return;
+      const raw = (input.value || '').trim();
+      if (!raw) {
+        setNotifyFeedback('Bitte E-Mail oder Telefonnummer eingeben.', true);
+        return;
+      }
+
+      if (channel === 'email' && !isValidEmail(raw)) {
+        setNotifyFeedback('Bitte eine gültige E-Mail-Adresse eingeben.', true);
+        return;
+      }
+      if (channel === 'sms' && !isValidPhone(raw)) {
+        setNotifyFeedback('Bitte eine gültige Telefonnummer eingeben (z. B. +491701234567).', true);
+        return;
+      }
+
+      const subs = getSubscriptions();
+      const duplicate = subs.find(s => s.projectId === activeProjectId && s.channel === channel && s.value.toLowerCase() === raw.toLowerCase());
+      if (duplicate) {
+        setNotifyFeedback('Dieses Update-Abo existiert bereits.', true);
+        renderSubscriptions(PROJECTS.find(p => p.id === activeProjectId));
+        return;
+      }
+
+      subs.unshift({
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        projectId: activeProjectId,
+        channel,
+        value: raw,
+        createdAt: new Date().toISOString()
+      });
+      setSubscriptions(subs);
+      input.value = '';
+      setNotifyFeedback('Abo gespeichert. Sofort-Info: Der aktuelle Projektstatus wurde zugestellt.');
+      renderSubscriptions(PROJECTS.find(p => p.id === activeProjectId));
+    }
+
+    function removeSubscription(subId) {
+      const next = getSubscriptions().filter(s => s.id !== subId);
+      setSubscriptions(next);
+      setNotifyFeedback('Abo entfernt.');
+      renderSubscriptions(PROJECTS.find(p => p.id === activeProjectId));
+    }
+
+    function renderSubscriptions(p) {
+      const list = document.getElementById('notifyList');
+      if (!list || !p) return;
+      list.innerHTML = '';
+
+      const subs = getSubscriptions().filter(s => s.projectId === p.id);
+      if (!subs.length) {
+        list.innerHTML = '<div class="text-xs text-slate-500">Noch keine aktiven Update-Abos für dieses Projekt.</div>';
+        return;
+      }
+
+      subs.forEach(s => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-semibold text-slate-700">${s.channel === 'email' ? 'E-Mail' : 'SMS'}</div>
+            <div class="text-xs text-slate-500 truncate">${escapeHtml(maskContact(s.value, s.channel))}</div>
+          </div>
+          <button class="text-xs font-semibold text-red-600 hover:text-red-700" onclick="removeSubscription('${escapeAttr(s.id)}')">Entfernen</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderBudgetBreakdown(p) {
+      const wrap = document.getElementById('detail-budget-breakdown');
+      if (!wrap) return;
+      const items = Array.isArray(p?.budgetBreakdown) ? p.budgetBreakdown : [];
+      if (!items.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-500">Keine Aufschlüsselung hinterlegt.</div>';
+        return;
+      }
+
+      const palette = ['#1E4E79', '#2E6AA3', '#0EA5E9', '#22C55E', '#F59E0B', '#EF4444', '#8B5CF6'];
+      const total = items.reduce((sum, it) => sum + (Number.isFinite(it.amount) ? it.amount : 0), 0);
+      const segments = items.map((it, idx) => {
+        const val = Number.isFinite(it.amount) ? it.amount : 0;
+        const pct = total > 0 ? (val / total) * 100 : 0;
+        return `<div style="width:${pct}%; background:${palette[idx % palette.length]};" class="h-full"></div>`;
+      }).join('');
+
+      const legend = items.map((it, idx) => {
+        const val = Number.isFinite(it.amount) ? it.amount : 0;
+        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+        return `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background:${palette[idx % palette.length]};"></span>
+              <span class="truncate text-slate-600">${escapeHtml(it.label || 'Posten')}</span>
+            </div>
+            <span class="text-slate-500 shrink-0">${pct}%</span>
+          </div>
+        `;
+      }).join('');
+
+      const rows = items.map((it, idx) => {
+        const val = Number.isFinite(it.amount) ? it.amount : 0;
+        const pct = total > 0 ? Math.round((val / total) * 100) : 0;
+        return `
+          <div class="rounded-lg border border-slate-200 p-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-700">${escapeHtml(it.label || 'Posten')}</div>
+                ${it.note ? `<div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(it.note)}</div>` : ''}
+              </div>
+              <div class="text-xs font-semibold text-slate-700 whitespace-nowrap">${formatEUR(val)} <span class="text-slate-400">(${pct}%)</span></div>
+            </div>
+            <div class="mt-2 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${palette[idx % palette.length]};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      wrap.innerHTML = `
+        <div class="rounded-lg border border-slate-200 p-2">
+          <div class="text-[11px] font-semibold text-slate-600">Grafische Verteilung</div>
+          <div class="mt-2 h-2.5 rounded-full bg-slate-100 overflow-hidden flex">${segments}</div>
+          <div class="mt-2 space-y-1">${legend}</div>
+        </div>
+      ` + rows + `
+        <div class="flex justify-between text-xs pt-1">
+          <span class="text-slate-500">Summe aufgeschlüsselt</span>
+          <span class="font-semibold text-slate-700">${formatEUR(total)}</span>
+        </div>
+      `;
+    }
+
+    function setCitizenProposalFeedback(text, isError = false) {
+      const el = document.getElementById('citizenProposalFeedback');
+      if (!el) return;
+      el.textContent = text || '';
+      el.className = `mt-2 text-xs ${isError ? 'text-red-600' : 'text-emerald-700'}`;
+    }
+
+    function isValidOptionalEmail(v) {
+      if (!v) return true;
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    }
+
+    function renderCitizenProposals() {
+      const wrap = document.getElementById('citizenProposalList');
+      if (!wrap) return;
+      const items = getCitizenProposals().slice(0, 3);
+      if (!items.length) {
+        wrap.innerHTML = '<div class="text-xs text-slate-500">Noch keine Vorschläge gespeichert.</div>';
+        return;
+      }
+      wrap.innerHTML = items.map(item => `
+        <div class="rounded-xl border border-slate-200 bg-white px-3 py-2">
+          <div class="text-xs font-semibold text-slate-700 truncate">${escapeHtml(item.purpose || 'Vorschlag')}</div>
+          <div class="text-xs text-slate-500 truncate">${escapeHtml(item.address || '—')}</div>
+          <div class="text-[11px] text-slate-400 mt-1">${new Date(item.createdAt).toLocaleString('de-DE')}</div>
+        </div>
+      `).join('');
+    }
+
+    function submitCitizenProposal() {
+      const address = (document.getElementById('citizenAddress')?.value || '').trim();
+      const purpose = (document.getElementById('citizenPurpose')?.value || '').trim();
+      const type = (document.getElementById('citizenType')?.value || '').trim();
+      const description = (document.getElementById('citizenDescription')?.value || '').trim();
+      const email = (document.getElementById('citizenContactEmail')?.value || '').trim();
+      const phone = (document.getElementById('citizenContactPhone')?.value || '').trim();
+      const priority = (document.getElementById('citizenPriority')?.value || '').trim();
+
+      if (!address || !purpose || !description) {
+        setCitizenProposalFeedback('Bitte mindestens Adresse, Zweck und Beschreibung ausfüllen.', true);
+        return;
+      }
+      if (!email && !phone) {
+        setCitizenProposalFeedback('Bitte mindestens eine Kontaktmöglichkeit angeben (E-Mail oder Telefon).', true);
+        return;
+      }
+      if (!isValidOptionalEmail(email)) {
+        setCitizenProposalFeedback('Bitte eine gültige E-Mail-Adresse eingeben.', true);
+        return;
+      }
+
+      const proposal = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+        address, purpose, type, description, email, phone, priority,
+        createdAt: new Date().toISOString()
+      };
+
+      const all = getCitizenProposals();
+      all.unshift(proposal);
+      setCitizenProposals(all.slice(0, 30));
+      renderCitizenProposals();
+
+      const subject = encodeURIComponent(`Bürgervorschlag Bauvorhaben: ${purpose}`);
+      const body = encodeURIComponent([
+        'Neuer Bürgervorschlag',
+        '',
+        `Adresse: ${address}`,
+        `Zweck: ${purpose}`,
+        `Art: ${type || '—'}`,
+        `Priorität: ${priority || '—'}`,
+        '',
+        'Beschreibung:',
+        description,
+        '',
+        `Kontakt E-Mail: ${email || '—'}`,
+        `Kontakt Telefon: ${phone || '—'}`,
+        '',
+        `Erfasst am: ${new Date(proposal.createdAt).toLocaleString('de-DE')}`
+      ].join('\n'));
+
+      // Öffnet den Mail-Client des Nutzers, damit der Vorschlag direkt an die Stadtverwaltung gesendet wird.
+      window.location.href = `mailto:stadtverwaltung@hohenmoelsen.de?subject=${subject}&body=${body}`;
+
+      ['citizenAddress','citizenPurpose','citizenType','citizenDescription','citizenContactEmail','citizenContactPhone'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      const pSel = document.getElementById('citizenPriority');
+      if (pSel) pSel.value = '';
+
+      setCitizenProposalFeedback('Vorschlag erfasst. Dein Mailprogramm wurde zum Versand geöffnet.');
+    }
+
+    function selectMilestone(projectId, milestoneKey) {
+      activeMilestoneKeyByProject.set(projectId, milestoneKey);
+      const p = PROJECTS.find(x => x.id === projectId);
+      if (!p) return;
+      renderMilestones(p);
+      renderMilestoneMedia(p);
+    }
+
+    function renderMilestones(p) {
+      const wrap = document.getElementById('detail-milestones');
+      wrap.innerHTML = '';
+
+      const milestones = p.milestones || [];
+      if (!milestones.length) {
+        document.getElementById('milestone-panel')?.classList?.add('hidden');
+        return;
+      }
+      document.getElementById('milestone-panel')?.classList?.remove('hidden');
+
+      const active = getActiveMilestone(p);
+      const activeKey = active?.key || '';
+
+      milestones.forEach((m, idx) => {
+        const key = (m.key || '').trim() || `${p.id}:m${idx}`;
+        if (!m.key) m.key = key;
+
+        const btn = document.createElement('button');
+        const isActive = key === activeKey;
+        btn.className = `snap-center shrink-0 w-[240px] md:w-[260px] text-left rounded-2xl border transition-all ${
+          isActive
+            ? 'border-wb-primary2 bg-white shadow-sm ring-2 ring-wb-ring'
+            : 'border-slate-200 bg-white hover:bg-wb-soft'
+        }`;
+        btn.onclick = () => selectMilestone(p.id, key);
+        btn.innerHTML = `
+          <div class="p-3">
+            <div class="flex items-start gap-3">
+              <div class="mt-1 relative">
+                <div class="w-4 h-4 rounded-full ${isActive ? 'bg-wb-primary2' : 'bg-slate-300'}"></div>
+                ${isActive ? '<div class="absolute inset-0 rounded-full bg-sky-400/30 blur-[8px]"></div>' : ''}
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-slate-600">${escapeHtml(m.date || '')}</div>
+                <div class="font-bold leading-snug mt-0.5">${escapeHtml(m.title || 'Etappe')}</div>
+              </div>
+            </div>
+            ${m.text ? `<div class="text-xs text-slate-600 mt-2 line-clamp-2">${escapeHtml(m.text)}</div>` : ''}
+            <div class="mt-3 flex items-center justify-between">
+              <div class="text-[11px] text-slate-500">${isActive ? 'Aktiv' : 'Ansehen'}</div>
+              <div class="text-[11px] font-semibold ${isActive ? 'text-wb-primary2' : 'text-slate-600'}">Bild ↗</div>
+            </div>
+          </div>
+        `;
+        wrap.appendChild(btn);
+      });
+
+      // auto scroll active into view
+      const activeBtn = wrap.querySelector('button.ring-2');
+      if (activeBtn) activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+
+    function readAloud() {
+      if (!activeProjectId) return;
+      const p = PROJECTS.find(x => x.id === activeProjectId);
+      if (!p) return;
+
+      const text = [
+        p.title,
+        p.category ? `Kategorie: ${p.category}.` : '',
+        p.status ? `Status: ${p.status}.` : '',
+        p.short ? p.short : '',
+        p.traffic ? `Verkehr: ${p.traffic}` : ''
+      ].filter(Boolean).join(' ');
+
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'de-DE';
+        window.speechSynthesis.speak(u);
+      } catch {}
+    }
+
+    function focusOnMap(id) {
+      if (APP_MODE !== 'citizen') return;
+      const p = PROJECTS.find(x => x.id === id);
+      if (!p) return;
+      ensureMap();
+      if (!(Number.isFinite(p.lat) && Number.isFinite(p.lng))) return;
+      map.setView([p.lat, p.lng], Math.max(map.getZoom(), 15));
+      const marker = markersById.get(id);
+      if (marker) marker.openPopup();
+    }
+
+    function filteredProjects() {
+      const q = (document.getElementById('search')?.value || '').trim().toLowerCase();
+      const status = document.getElementById('statusFilter')?.value || '';
+      const projectType = document.getElementById('typeFilter')?.value || '';
+
+      return PROJECTS.filter(p => {
+        if (status && p.status !== status) return false;
+        if (projectType && p.projectType !== projectType) return false;
+        if (!q) return true;
+        const hay = [
+          p.id, p.title, p.projectType, p.category, p.progress, p.status, p.address, p.short, p.why, p.traffic,
+          ...(p.trades || [])
+        ].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    function progressMeta(progress) {
+      const p = (progress || '').toLowerCase().trim();
+      if (p === 'gruen' || p === 'grün' || p === 'green') {
+        return { dot: 'bg-emerald-500', label: 'Grün' };
+      }
+      if (p === 'gelb' || p === 'yellow') {
+        return { dot: 'bg-amber-400', label: 'Gelb' };
+      }
+      return { dot: 'bg-red-500', label: 'Rot' };
+    }
+
+    function markerColor(progress) {
+      const p = (progress || '').toLowerCase().trim();
+      if (p === 'gruen' || p === 'grün' || p === 'green') return '#10b981';
+      if (p === 'gelb' || p === 'yellow') return '#fbbf24';
+      return '#ef4444';
+    }
+
+    function createProjectIcon(p) {
+      const color = markerColor(p.progress);
+      return L.divIcon({
+        className: '',
+        html: `<div style="background:${color};width:16px;height:16px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>`,
+        iconSize: [16, 16],
+        iconAnchor: [8, 8],
+        popupAnchor: [0, -10]
+      });
+    }
+
+    function renderMapMarkers() {
+      if (!map) return;
+      markersById.forEach(m => m.remove());
+      markersById = new Map();
+
+      const visible = filteredProjects();
+      visible.forEach(p => {
+        if (!(Number.isFinite(p.lat) && Number.isFinite(p.lng))) return;
+        const marker = L.marker([p.lat, p.lng], { icon: createProjectIcon(p) }).addTo(map);
+        const pm = progressMeta(p.progress);
+        const popupHtml = `
+          <div class="min-w-[200px]">
+            <div class="font-semibold text-slate-900">${escapeHtml(p.title || '—')}</div>
+            <div class="mt-2 flex items-center gap-2">
+              <span class="inline-block w-3 h-3 rounded-full ${pm.dot}"></span>
+              <span class="text-sm text-slate-700">Ampel: ${escapeHtml(pm.label)}</span>
+            </div>
+            <button type="button"
+              class="mt-3 w-full text-sm font-semibold bg-wb-primary text-white rounded-lg px-3 py-2 hover:bg-wb-primary2"
+              onclick="openDetail('${escapeAttr(p.id)}')">Mehr Details</button>
+          </div>`;
+        marker.bindPopup(popupHtml);
+        markersById.set(p.id, marker);
+      });
+
+      const countEl = document.getElementById('mapResultCount');
+      if (countEl) {
+        const onMap = visible.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng)).length;
+        countEl.textContent = `${onMap} Projekt${onMap === 1 ? '' : 'e'} auf der Karte`;
+      }
+    }
+
+    function renderFilters() {
+      const statusSel = document.getElementById('statusFilter');
+      if (statusSel) {
+        const curStatus = statusSel.value;
+        const statuses = Array.from(new Set(PROJECTS.map(p => p.status).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'de'));
+        statusSel.innerHTML = '<option value="">Alle Status</option>' + statuses.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join('');
+        statusSel.value = statuses.includes(curStatus) ? curStatus : '';
+      }
+
+      const typeSel = document.getElementById('typeFilter');
+      if (typeSel) {
+        const curType = typeSel.value;
+        const types = Array.from(new Set(PROJECTS.map(p => p.projectType).filter(Boolean))).sort((a, b) => a.localeCompare(b, 'de'));
+        typeSel.innerHTML = '<option value="">Alle Arten</option>' + types.map(t => `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`).join('');
+        typeSel.value = types.includes(curType) ? curType : '';
+      }
+    }
+
+    function renderList() {
+      const list = document.getElementById('projectList');
+      if (!list) return;
+      const results = filteredProjects();
+
+      const sorted = [...results].sort((a, b) =>
+        (a.title || '').localeCompare(b.title || '', 'de')
+      );
+
+      const countEl = document.getElementById('resultCount');
+      if (countEl) countEl.textContent = `${sorted.length} Projekte`;
+
+      list.innerHTML = '';
+
+      sorted.forEach(p => {
+        const pm = progressMeta(p.progress);
+        const shortOneLine = (p.short || '').trim().split(/(?<=[.!?])\s+/)[0] || '—';
+        const card = document.createElement('div');
+        card.className = 'bg-white border border-slate-200 rounded-2xl p-4 hover:shadow-sm transition-shadow';
+        card.innerHTML = `
+          <div class="font-bold text-slate-900 leading-snug">${escapeHtml(p.title || '—')}</div>
+          <div class="mt-2 flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-full shrink-0 ${pm.dot}"></span>
+            <span class="text-sm text-slate-700">Ampel: ${escapeHtml(pm.label)}</span>
+          </div>
+          <p class="mt-3 text-sm text-slate-600 line-clamp-1">${escapeHtml(shortOneLine)}</p>
+          <button type="button"
+            class="mt-4 w-full text-sm font-semibold bg-wb-primary text-white rounded-xl py-2.5 hover:bg-wb-primary2"
+            onclick="openDetail('${escapeAttr(p.id)}')">Mehr Details</button>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function render() {
+      if (APP_MODE !== 'citizen') return;
+      renderFilters();
+      renderMapMarkers();
+      renderList();
+      renderCitizenProposals();
+    }
+
+    function formatForInput(v) {
+      if (v === null || v === undefined) return '';
+      if (Array.isArray(v)) return v.join(', ');
+      return String(v);
+    }
+
+    function parseFromInput(key, value) {
+      const cols = DATA?.table?.columns || [];
+      const col = cols.find(c => c.key === key);
+      const type = col?.type || 'string';
+      const raw = value.trim();
+
+      if (type === 'number') return raw === '' ? null : Number(raw);
+      if (type === 'string[]') return raw === '' ? [] : raw.split(',').map(s => s.trim()).filter(Boolean);
+      if (type === 'json') {
+        if (raw === '') return null;
+        try { return JSON.parse(raw); } catch { return raw; }
+      }
+      return raw;
+    }
+
+    function renderAdmin() {
+      const head = document.getElementById('adminTableHead');
+      const body = document.getElementById('adminTableBody');
+      const cols = DATA?.table?.columns || [];
+
+      head.innerHTML = cols.map(c => `
+        <th class="text-left font-semibold text-slate-700 px-3 py-3 whitespace-nowrap">${escapeHtml(c.label)}</th>
+      `).join('') + `<th class="text-left font-semibold text-slate-700 px-3 py-3 whitespace-nowrap">Aktion</th>`;
+
+      body.innerHTML = '';
+      TABLE_ROWS.forEach((row, rowIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = 'align-top';
+        tr.innerHTML = cols.map(c => {
+          const val = formatForInput(row?.[c.key]);
+          const isLong = ['short', 'why', 'traffic'].includes(c.key);
+          const common = `data-row="${rowIdx}" data-key="${escapeAttr(c.key)}" oninput="onAdminCellInput(event)"`;
+          if (isLong) {
+            return `
+              <td class="px-3 py-2 min-w-[220px]">
+                <textarea ${common} class="w-full min-h-[44px] rounded-lg border border-slate-200 px-2 py-1.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring">${escapeHtml(val)}</textarea>
+              </td>
+            `;
+          }
+          return `
+            <td class="px-3 py-2 min-w-[180px]">
+              <input ${common} value="${escapeAttr(val)}"
+                class="w-full rounded-lg border border-slate-200 px-2 py-1.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring" />
+            </td>
+          `;
+        }).join('') + `
+          <td class="px-3 py-2 whitespace-nowrap">
+            <button class="text-sm font-semibold text-red-600 hover:text-red-700" onclick="removeAdminRow(${rowIdx})">Löschen</button>
+          </td>
+        `;
+        body.appendChild(tr);
+      });
+    }
+
+    function syncProjectsFromRows() {
+      PROJECTS = TABLE_ROWS.map(projectFromRow).filter(p => p.id);
+    }
+
+    function onAdminCellInput(e) {
+      const el = e.target;
+      const rowIdx = Number(el.getAttribute('data-row'));
+      const key = el.getAttribute('data-key');
+      if (!Number.isFinite(rowIdx) || !key) return;
+      const nextVal = parseFromInput(key, el.value ?? '');
+      TABLE_ROWS[rowIdx] = { ...(TABLE_ROWS[rowIdx] || {}), [key]: nextVal };
+      DATA.table.rows = TABLE_ROWS;
+      syncProjectsFromRows();
+    }
+
+    function addAdminRow() {
+      const stamp = Date.now().toString(36);
+      TABLE_ROWS.unshift({
+        id: `neues-projekt-${stamp}`,
+        icon: '🏗️',
+        title: 'Neues Projekt',
+        category: '',
+        status: 'In Planung',
+        address: '',
+        lat: null,
+        lng: null,
+        budgetEUR: null,
+        start: '',
+        end: '',
+        short: '',
+        why: '',
+        traffic: '',
+        trades: [],
+        image: ''
+      });
+      DATA.table.rows = TABLE_ROWS;
+      syncProjectsFromRows();
+      renderAdmin();
+    }
+
+    function removeAdminRow(rowIdx) {
+      TABLE_ROWS.splice(rowIdx, 1);
+      DATA.table.rows = TABLE_ROWS;
+      syncProjectsFromRows();
+      renderAdmin();
+    }
+
+    async function copyExportJson() {
+      try {
+        const text = JSON.stringify(DATA, null, 2);
+        await navigator.clipboard.writeText(text);
+        alert('JSON wurde in die Zwischenablage kopiert.');
+      } catch {
+        alert('Kopieren nicht möglich (Browser-Sicherheit). Du kannst im Code `console.log(DATA)` nutzen.');
+      }
+    }
+
+    function ensureMap() {
+      if (map) return map;
+      const center = DATA?.config?.defaultCenter || { lat: 51.1496, lng: 12.0989, zoom: 13 };
+      map = L.map('map').setView([center.lat, center.lng], center.zoom || 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+      renderMapMarkers();
+      return map;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, s => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s]));
+    }
+    function escapeAttr(str) { return escapeHtml(str).replace(/`/g, '&#96;'); }
+
+    async function init() {
+      const res = await fetch('./projekte.json', { cache: 'no-store' });
+      DATA = await res.json();
+
+      document.getElementById('app-name').textContent = DATA?.config?.appName || 'WeBuild';
+      document.getElementById('location-name').textContent = DATA?.config?.location ? `– ${DATA.config.location}` : '';
+
+      TABLE_ROWS = Array.isArray(DATA?.table?.rows) ? DATA.table.rows : [];
+      PROJECTS = TABLE_ROWS.map(projectFromRow).filter(p => p.id);
+
+      document.getElementById('search').addEventListener('input', render);
+      document.getElementById('statusFilter').addEventListener('change', render);
+      document.getElementById('typeFilter').addEventListener('change', render);
+
+      setMode('citizen');
+      ensureMap();
+      initBeforeAfterDrag();
+      setTimeout(() => map && map.invalidateSize(), 100);
+    }
+
+    init().catch(err => {
+      console.error(err);
+      alert('Fehler beim Laden von projekte.json. Prüfe die JSON-Syntax.');
+    });
+  </script>
+  <script>
+(function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="XJeezMEwr59tgsmZcmctB";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+  </script>
+</body>
+</html>
