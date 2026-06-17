@@ -124,6 +124,41 @@
         "key": "milestones",
         "label": "Meilensteine (Zeitstrahl)",
         "type": "json"
+      },
+      {
+        "key": "progressPercent",
+        "label": "Baufortschritt (%)",
+        "type": "number"
+      },
+      {
+        "key": "nextMilestone",
+        "label": "Nächster Meilenstein",
+        "type": "string"
+      },
+      {
+        "key": "nextMilestoneDate",
+        "label": "Termin nächster Meilenstein",
+        "type": "string"
+      },
+      {
+        "key": "internalUrgency",
+        "label": "Dringlichkeit (intern)",
+        "type": "string"
+      },
+      {
+        "key": "internalResponsibility",
+        "label": "Zuständigkeit (intern)",
+        "type": "string"
+      },
+      {
+        "key": "financingSpentEUR",
+        "label": "Finanzierung geflossen (EUR, intern)",
+        "type": "number"
+      },
+      {
+        "key": "financingOutstandingEUR",
+        "label": "Finanzierung ausstehend (EUR, intern)",
+        "type": "number"
       }
     ],
     "rows": [
@@ -258,7 +293,14 @@
             "text": "Eröffnung und Inbetriebnahme des neuen Marktplatzes.",
             "image": "./assets/marktplatz.png"
           }
-        ]
+        ],
+        "nextMilestone": "Planung & Beteiligung",
+        "nextMilestoneDate": "2026 Q2",
+        "progressPercent": 45,
+        "internalUrgency": "mittel",
+        "internalResponsibility": "Amt für Stadtentwicklung",
+        "financingSpentEUR": 540000,
+        "financingOutstandingEUR": 660000
       },
       {
         "id": "erholung-mondsee",
@@ -376,7 +418,14 @@
             "text": "Schrittweise Modernisierung der Infrastruktur.",
             "image": "./assets/mondsee.png"
           }
-        ]
+        ],
+        "nextMilestone": "Konzept",
+        "nextMilestoneDate": "2026/27",
+        "progressPercent": 8,
+        "internalUrgency": "hoch",
+        "internalResponsibility": "Amt für Umwelt und Ordnung",
+        "financingSpentEUR": 132000,
+        "financingOutstandingEUR": 1518000
       },
       {
         "id": "quartier-agricolastrasse",
@@ -494,7 +543,14 @@
             "text": "Neue Sitzbereiche, Spielgeräte und Wege.",
             "image": "./assets/quartier.png"
           }
-        ]
+        ],
+        "nextMilestone": "Vorplanung",
+        "nextMilestoneDate": "2026",
+        "progressPercent": 75,
+        "internalUrgency": "niedrig",
+        "internalResponsibility": "Amt für Stadtentwicklung",
+        "financingSpentEUR": 262500,
+        "financingOutstandingEUR": 87500
       },
       {
         "id": "grundschule-sued-sanierung",
@@ -627,7 +683,14 @@
             "text": "Finale Abnahmen und Inbetriebnahme.",
             "image": "./assets/marktplatz.png"
           }
-        ]
+        ],
+        "nextMilestone": "Sanierung Räume",
+        "nextMilestoneDate": "2026",
+        "progressPercent": 45,
+        "internalUrgency": "mittel",
+        "internalResponsibility": "Amt für Schule, Sport und Kultur",
+        "financingSpentEUR": 832500,
+        "financingOutstandingEUR": 1017500
       },
       {
         "id": "radweg-luetzen-hohenmoelsen",
@@ -760,7 +823,14 @@
             "text": "Freigabe der Gesamtstrecke für den Radverkehr.",
             "image": "./assets/quartier.png"
           }
-        ]
+        ],
+        "nextMilestone": "Planung",
+        "nextMilestoneDate": "2026",
+        "progressPercent": 12,
+        "internalUrgency": "hoch",
+        "internalResponsibility": "Bauamt",
+        "financingSpentEUR": 294000,
+        "financingOutstandingEUR": 2156000
       },
       {
         "id": "sporthalle-ost-modernisierung",
@@ -893,7 +963,14 @@
             "text": "Abnahme, Inbetriebnahme und Freigabe für den Betrieb.",
             "image": "./assets/mondsee.png"
           }
-        ]
+        ],
+        "nextMilestone": "Modernisierung",
+        "nextMilestoneDate": "2026/27",
+        "progressPercent": 45,
+        "internalUrgency": "mittel",
+        "internalResponsibility": "Amt für Schule, Sport und Kultur",
+        "financingSpentEUR": 441000,
+        "financingOutstandingEUR": 539000
       },
       {
         "id": "rathaus-barrierefrei",
@@ -1022,7 +1099,14 @@
             "text": "Inbetriebnahme und Freigabe für alle Nutzer.",
             "image": "./assets/marktplatz.png"
           }
-        ]
+        ],
+        "nextMilestone": "Planung",
+        "nextMilestoneDate": "2026",
+        "progressPercent": 45,
+        "internalUrgency": "mittel",
+        "internalResponsibility": "Hauptamt",
+        "financingSpentEUR": 427500,
+        "financingOutstandingEUR": 522500
       },
       {
         "id": "ernst-thaelmann-gruene-achse",
@@ -1152,7 +1236,14 @@
             "text": "Fertigstellung bis Wilhelm-Pieck-Straße.",
             "image": "./assets/quartier.png"
           }
-        ]
+        ],
+        "nextMilestone": "Konzept",
+        "nextMilestoneDate": "2026",
+        "progressPercent": 45,
+        "internalUrgency": "mittel",
+        "internalResponsibility": "Bauamt",
+        "financingSpentEUR": 945000,
+        "financingOutstandingEUR": 1155000
       },
       {
         "id": "stadtpark-inwertsetzung",
@@ -1281,1294 +1372,14 @@
             "text": "Park als durchgängiges Erholungsgebiet.",
             "image": "./assets/mondsee.png"
           }
-        ]
-      },
-      {
-        "id": "turnhalle-nord-sanierung",
-        "icon": "🏟️",
-        "title": "Energetische Sanierung Turnhalle Hohenmölsen-Nord",
-        "projectType": "Sport",
-        "category": "Soziale Infrastruktur",
-        "progress": "gelb",
-        "status": "In Planung",
-        "address": "Turnhallenweg, 06679 Hohenmölsen",
-        "lat": 51.1535,
-        "lng": 12.0925,
-        "budgetEUR": 1350000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Förderabwicklung",
-            "amount": 162000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Gebäudehülle",
-            "amount": 378000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Haustechnik",
-            "amount": 324000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Innenausbau",
-            "amount": 243000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Baustellenlogistik",
-            "amount": 135000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 108000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
         ],
-        "start": "2026",
-        "end": "2028",
-        "short": "Die Turnhalle Nord wird energetisch und technisch modernisiert, damit Schul- und Vereinsport langfristig auf einem zeitgemäßen Standard betrieben werden kann. Gebäudehülle, Haustechnik und Nutzungsbereiche werden auf Effizienz und Betriebssicherheit ausgerichtet.",
-        "why": "Hohe Energieverluste und veraltete Technik erschweren einen zuverlässigen Sportbetrieb. Die Umsetzung in Bauabschnitten außerhalb der Hauptnutzungszeiten verlängert die Gesamtdauer, reduziert aber Ausfallzeiten für Vereine und Schule.",
-        "traffic": "Zeitweise eingeschränkte Parkplätze an Spiel- und Trainingszeiten.",
-        "trades": [
-          "Fassadensanierung",
-          "Heizung/Lüftung",
-          "Elektro"
-        ],
-        "companies": [
-          {
-            "id": "arena-baukonzept-gmbh",
-            "name": "Arena Baukonzept GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Sportstättenbau",
-              "Sanierung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "klimaform-gebaeudetechnik-gmbh",
-            "name": "KlimaForm Gebäudetechnik GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Heizung",
-              "Lüftung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elektro-heger-hohenmoelsen-ek",
-            "name": "Elektro Heger Hohenmölsen e.K.",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Elektroinstallation",
-              "Steuerung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/mondsee.png",
-        "beforeImage": "./assets/mondsee.png",
-        "afterImage": "./assets/mondsee.png",
-        "milestones": [
-          {
-            "key": "planung",
-            "date": "2025 Q4",
-            "title": "Planung vergeben",
-            "text": "Allgemeine Planungsleistungen ausgeschrieben.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "huelle",
-            "date": "2026",
-            "title": "Gebäudehülle",
-            "text": "Dach, Fassade und Fenster.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "technik",
-            "date": "2027",
-            "title": "Haustechnik",
-            "text": "Heizung, Lüftung und Elektro.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "abnahme",
-            "date": "2028",
-            "title": "Abnahme",
-            "text": "Inbetriebnahme für Schul- und Vereinsport.",
-            "image": "./assets/mondsee.png"
-          }
-        ]
-      },
-      {
-        "id": "stadtischer-bauhof-neubau",
-        "icon": "🏗️",
-        "title": "Planung und Neubau des städtischen Bauhofs",
-        "projectType": "Infrastruktur",
-        "category": "Technische Infrastruktur",
-        "progress": "rot",
-        "status": "Konzeptphase",
-        "address": "Ernst-Thälmann-Straße / Dr.-Walter-Fridrich-Straße, 06679 Hohenmölsen",
-        "lat": 51.1455,
-        "lng": 12.1038,
-        "budgetEUR": 3200000,
-        "budgetBreakdown": [
-          {
-            "label": "Konzept und Baurecht",
-            "amount": 384000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Hochbau Hallen",
-            "amount": 896000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Tiefbau und Erschließung",
-            "amount": 768000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Technik und Werkstatt",
-            "amount": 576000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Baustelleneinrichtung",
-            "amount": 320000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 256000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2027",
-        "end": "2030",
-        "short": "Der städtische Bauhof wird neu geordnet und baulich entwickelt, damit Fahrzeughallen, Lager, Werkstatt und Sozialräume den heutigen Arbeits- und Hygienestandards entsprechen. Moderne Logistik und eine eigene Zufahrt verbessern die Abläufe der kommunalen Infrastrukturpflege.",
-        "why": "Bestehende Gebäude stammen aus den 1930er Jahren und erfüllen weder Raum- noch Technikanforderungen. Die Maßnahme wird in zwei Bauabschnitten umgesetzt und erfordert Klärung von Baurecht, Varianten und Fördermitteln.",
-        "traffic": "Bauphase mit Sperrungen im Gewerbegebiet; Anliegerzufahrten werden vorab abgestimmt.",
-        "trades": [
-          "Hochbau",
-          "Tiefbau",
-          "Elektro",
-          "Sanitär"
-        ],
-        "companies": [
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Tiefbau",
-              "Hochbau"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "kommunalbau-mitte-gmbh",
-            "name": "KommunalBau Mitte GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Verwaltungsbau",
-              "Logistik"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "sanitaer-riedel-gmbh",
-            "name": "Sanitär Riedel GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Sanitär",
-              "Wassertechnik"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "konzept",
-            "date": "2026",
-            "title": "Bauhofkonzept",
-            "text": "Variantenuntersuchung und Stadtratsbeschluss.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "baurecht",
-            "date": "2027",
-            "title": "Baurecht",
-            "text": "Klärung Planungs- und Baurecht.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "bau-1",
-            "date": "2028",
-            "title": "Bauabschnitt 1",
-            "text": "Neue Hallen und Logistik.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "bau-2",
-            "date": "2030",
-            "title": "Bauabschnitt 2",
-            "text": "Sozialtrakt und Freigabe.",
-            "image": "./assets/quartier.png"
-          }
-        ]
-      },
-      {
-        "id": "jugendzentrum-sternentor",
-        "icon": "🎭",
-        "title": "Jugend- und Freizeitzentrum Sternentor (Neubau)",
-        "projectType": "Freizeit",
-        "category": "Jugend & Soziales",
-        "progress": "gelb",
-        "status": "In Planung",
-        "address": "Am Sternentor, 06679 Hohenmölsen",
-        "lat": 51.1442,
-        "lng": 12.1125,
-        "budgetEUR": 4500000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung Gebäude und Freiflächen",
-            "amount": 540000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Neubau Gebäude",
-            "amount": 1260000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Freiflächen und Sport",
-            "amount": 1080000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Technik und Nachhaltigkeit",
-            "amount": 810000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Ausstattung",
-            "amount": 450000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 360000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2026",
-        "end": "2027",
-        "short": "Am Sternentor entsteht ein generationenübergreifendes Jugend- und Freizeitzentrum mit neuem Gebäude und aufgewerteten Freiflächen. Der Standort wird von einem städtebaulichen Missstand zu einem modernen Begegnungsort für Jugendarbeit, Vereine und Freizeitnutzung entwickelt.",
-        "why": "Die bestehende Einrichtung am Wasserturm ist räumlich und baulich stark limitiert. Neubau, Bebauungsplan und getrennte Vergaben für Gebäude und Freiflächen erfordern einen abgestimmten Beteiligungs- und Bauablauf bis zur geplanten Inbetriebnahme 2027.",
-        "traffic": "Bauphase mit Sperrung des Areals Sternentor; Ausweichflächen für Jugendangebote werden organisiert.",
-        "trades": [
-          "Hochbau",
-          "Grünflächen",
-          "Elektro",
-          "Innenausbau"
-        ],
-        "companies": [
-          {
-            "id": "mondsee-projektentwicklung-mbh",
-            "name": "Mondsee Projektentwicklung mbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Projektsteuerung",
-              "Beteiligung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "bildungsbau-saale-gmbh",
-            "name": "BildungsBau Saale GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Öffentlicher Hochbau",
-              "Sanierung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "spielraum-planungsbuero-gmbh",
-            "name": "SpielRaum Planungsbüro GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Freiflächen",
-              "Partizipation"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/mondsee.png",
-        "beforeImage": "./assets/mondsee.png",
-        "afterImage": "./assets/mondsee.png",
-        "milestones": [
-          {
-            "key": "beteiligung",
-            "date": "2025/26",
-            "title": "Beteiligung",
-            "text": "Nutzer- und Jugendbeteiligung.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "vergabe",
-            "date": "2026",
-            "title": "Planung vergeben",
-            "text": "Gebäude- und Freiflächenplanung.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "bau",
-            "date": "2026/27",
-            "title": "Neubau",
-            "text": "Rohbau und Technik.",
-            "image": "./assets/mondsee.png"
-          },
-          {
-            "key": "eroeffnung",
-            "date": "2027",
-            "title": "Eröffnung",
-            "text": "Umzug aus Wasserturm und Freigabe.",
-            "image": "./assets/mondsee.png"
-          }
-        ]
-      },
-      {
-        "id": "altmarkt-11a-sanierung",
-        "icon": "🏛️",
-        "title": "Sanierung Altmarkt 11 A – Reinichens Gut",
-        "projectType": "Gebäude",
-        "category": "Städtebau & Zentrum",
-        "progress": "gruen",
-        "status": "In Bau",
-        "address": "Altmarkt 11 A, 06679 Hohenmölsen",
-        "lat": 51.1501,
-        "lng": 12.0978,
-        "budgetEUR": 2800000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Genehmigung",
-            "amount": 336000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Rohbau und Gewölbe",
-            "amount": 784000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Innenausbau",
-            "amount": 672000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Haustechnik",
-            "amount": 504000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Ausstattung Trausaal",
-            "amount": 280000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 224000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2025",
-        "end": "2027",
-        "short": "Das Gebäude Altmarkt 11 A wird zu einer multifunktionalen Gemeinbedarfseinrichtung mit Trausaal, Veranstaltungsräumen und Verwaltungsflächen umgebaut. Nach dem Abriss des Altbaus entsteht ein barrierefreies Erdgeschoss und nutzungsflexible Obergeschosse für Stadt und Vereine.",
-        "why": "Die Maßnahme schließt eine zentrale Baulücke in der Innenstadt und sichert langfristig öffentliche Nutzungen. Bau in mehreren Gewerken, Denkmal- und Gewölbebau sowie Fördermittelbindung verlängern die Umsetzung bis voraussichtlich Frühjahr 2027.",
-        "traffic": "Baustelle Altmarkt mit temporären Sperrungen; Fußgängerführung über Marktplatz.",
-        "trades": [
-          "Hochbau",
-          "Denkmalpflege",
-          "Innenausbau",
-          "Elektro"
-        ],
-        "companies": [
-          {
-            "id": "kommunalbau-mitte-gmbh",
-            "name": "KommunalBau Mitte GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Hochbau",
-              "Sanierung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Tiefbau",
-              "Baustelleneinrichtung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elektro-heger-hohenmoelsen-ek",
-            "name": "Elektro Heger Hohenmölsen e.K.",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Elektroinstallation",
-              "Sicherheitstechnik"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/marktplatz.png",
-        "beforeImage": "./assets/marktplatz.png",
-        "afterImage": "./assets/marktplatz.png",
-        "milestones": [
-          {
-            "key": "abriss",
-            "date": "2025 Q1",
-            "title": "Abriss",
-            "text": "Rückbau des Bestandsgebäudes.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "rohbau",
-            "date": "2025/26",
-            "title": "Rohbau",
-            "text": "Neubau mit Gewölbebereich.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "ausbau",
-            "date": "2026/27",
-            "title": "Ausbau",
-            "text": "Technik, Innenausbau, Trausaal.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "eroeffnung",
-            "date": "2027 Q1",
-            "title": "Eröffnung",
-            "text": "Übergabe an Stadt und Vereine.",
-            "image": "./assets/marktplatz.png"
-          }
-        ]
-      },
-      {
-        "id": "otto-nuschke-strasse",
-        "icon": "🛣️",
-        "title": "Erneuerung Otto-Nuschke-Straße (klimaneutral)",
-        "projectType": "Straße",
-        "category": "Mobilität & Klimaanpassung",
-        "progress": "gelb",
-        "status": "In Planung",
-        "address": "Otto-Nuschke-Straße, 06679 Hohenmölsen",
-        "lat": 51.1485,
-        "lng": 12.1062,
-        "budgetEUR": 1650000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Verkehr",
-            "amount": 198000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Tiefbau und Leitungen",
-            "amount": 462000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Oberbau und Beläge",
-            "amount": 396000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Beleuchtung LED",
-            "amount": 297000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Grün und Entsiegelung",
-            "amount": 165000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 132000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2027",
-        "end": "2029",
-        "short": "Die Otto-Nuschke-Straße wird unter Beachtung von Klimaneutralität erneuert: Beläge, Entwässerung, Beleuchtung und Grünanteile werden modernisiert. Ziel ist ein verkehrssicherer, attraktiver Straßenraum für Wohnen, Gewerbe und Schulwege.",
-        "why": "Der Straßenzug weist Verschlüssen und veraltete Technik auf. Leitungskoordination, Klimaförderung und abschnittsweise Bau im Wohngebiet machen eine mehrjährige Umsetzung erforderlich.",
-        "traffic": "Abschnittsweise Vollsperrungen mit Umleitungen; Schulwege werden gesichert.",
-        "trades": [
-          "Straßenbau",
-          "Entwässerung",
-          "Beleuchtung"
-        ],
-        "companies": [
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Straßenbau",
-              "Tiefbau"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "nahverkehrswegebau-blk-gmbh",
-            "name": "Nahverkehrswegebau BLK GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Asphalt",
-              "Markierung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "stadtwerke-hohenmoelsen-infrastruktur-gm",
-            "name": "Stadtwerke Hohenmölsen Infrastruktur GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Beleuchtung",
-              "Netzanschluss"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "planung",
-            "date": "2026",
-            "title": "Planung",
-            "text": "Entwurf und Genehmigung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "tiefbau",
-            "date": "2027",
-            "title": "Tiefbau",
-            "text": "Leitungen und Unterbau.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "oberbau",
-            "date": "2028",
-            "title": "Oberbau",
-            "text": "Beläge und Markierung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "freigabe",
-            "date": "2029",
-            "title": "Freigabe",
-            "text": "Gesamtstrecke in Betrieb.",
-            "image": "./assets/quartier.png"
-          }
-        ]
-      },
-      {
-        "id": "rippachradweg-groeben-werschen",
-        "icon": "🚲",
-        "title": "Ausbau Rippachradweg Gröben–Werschen",
-        "projectType": "Straße",
-        "category": "Mobilität & Sicherheit",
-        "progress": "gruen",
-        "status": "In Bau",
-        "address": "Rippachradweg zwischen Gröben und Werschen",
-        "lat": 51.1685,
-        "lng": 12.085,
-        "budgetEUR": 890000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Genehmigung",
-            "amount": 106800,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Erd- und Wegebau",
-            "amount": 249200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Asphaltdecke",
-            "amount": 213600,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Beschilderung und Sicherheit",
-            "amount": 160200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Bauüberwachung",
-            "amount": 89000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 71200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2025",
-        "end": "2026",
-        "short": "Der Rippachradweg zwischen Gröben und Werschen wird auf 800 Metern in Asphaltbauweise mit 2,50 m Breite ausgebaut. Die Strecke wird alltagstauglich für Pendler, Schüler und Freizeitradverkehr und trägt zur Verknüpfung der Ortsteile bei.",
-        "why": "Die Gemeinschaftsmaßnahme mit Teuchern erfordert abgestimmte Vergabe, Fördermittel und Baukoordination über Gemeindegrenzen. Die Bewilligung ist erteilt; die Ausführung erfolgt unter Federführung der Partnerkommune.",
-        "traffic": "Radweg während Bau gesperrt; Ausweichroute über parallel verfügbare Wege.",
-        "trades": [
-          "Wegebau",
-          "Asphalt",
-          "Markierung"
-        ],
-        "companies": [
-          {
-            "id": "veloinfra-planungsgesellschaft-mbh",
-            "name": "VeloInfra Planungsgesellschaft mbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Radverkehrsplanung",
-              "Genehmigung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "nahverkehrswegebau-blk-gmbh",
-            "name": "Nahverkehrswegebau BLK GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Wegebau",
-              "Asphalt"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Tiefbau",
-              "Entwässerung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "bewilligung",
-            "date": "2024",
-            "title": "Förderbewilligung",
-            "text": "EFRE/JTF-Förderung bestätigt.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "bau",
-            "date": "2025",
-            "title": "Bauphase",
-            "text": "Asphaltierung und Entwässerung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "freigabe",
-            "date": "2026",
-            "title": "Freigabe",
-            "text": "Durchgängige Radverbindung.",
-            "image": "./assets/quartier.png"
-          }
-        ]
-      },
-      {
-        "id": "kita-kaethe-kollwitz-granschuetz",
-        "icon": "🏫",
-        "title": "Ausbau KiTa Käthe Kollwitz – Bildungscampus Granschütz",
-        "projectType": "Schule",
-        "category": "Bildung & Infrastruktur",
-        "progress": "gelb",
-        "status": "In Planung",
-        "address": "Fröbelstraße 15, 06679 Hohenmölsen OT Granschütz",
-        "lat": 51.172,
-        "lng": 12.118,
-        "budgetEUR": 2040000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Förderabwicklung",
-            "amount": 244800,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Rohbau und Ausbau",
-            "amount": 571200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Sanitär und Barrierefreiheit",
-            "amount": 489600,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Elektro und Lüftung",
-            "amount": 367200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Ausstattung Hort",
-            "amount": 204000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 163200,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2026",
-        "end": "2029",
-        "short": "Am Standort Granschütz wird der Bildungscampus durch Ausbau der KiTa Käthe Kollwitz erweitert, damit Betreuung, Hort und Grundschule räumlich und organisatorisch besser zusammenarbeiten können. Neue Gruppenräume, Sanitär und Barrierefreiheit schaffen Kapazitäten für 200 Kinder.",
-        "why": "Der Förderbescheid wurde erteilt; Realisierung hängt von Bauvorbescheid, Baugrundgutachten und Auschreibung ab. Die Maßnahme ist Teil eines Gesamtprojekts mit Hortausbau im Verbinderbau und muss bis 30.06.2029 abgeschlossen sein.",
-        "traffic": "Baustelle im Schul- und KiTa-Gelände; Zufahrt nur für Lieferungen zeitweise gesperrt.",
-        "trades": [
-          "Hochbau",
-          "Innenausbau",
-          "Sanitär",
-          "Elektro"
-        ],
-        "companies": [
-          {
-            "id": "bildungsbau-saale-gmbh",
-            "name": "BildungsBau Saale GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Schulbau",
-              "Sanierung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "sanitaer-riedel-gmbh",
-            "name": "Sanitär Riedel GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Sanitäranlagen",
-              "Barrierefreiheit"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "spielraum-planungsbuero-gmbh",
-            "name": "SpielRaum Planungsbüro GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "KiTa-Planung",
-              "Partizipation"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/marktplatz.png",
-        "beforeImage": "./assets/marktplatz.png",
-        "afterImage": "./assets/marktplatz.png",
-        "milestones": [
-          {
-            "key": "gutachten",
-            "date": "2025",
-            "title": "Baugrundgutachten",
-            "text": "Technische Klärungen und Statik.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "ausschreibung",
-            "date": "2026",
-            "title": "Ausschreibung",
-            "text": "Vergabe Hauptgewerke.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "ausbau",
-            "date": "2027/28",
-            "title": "Ausbau Fröbelstraße",
-            "text": "Gruppenräume und Sanitär.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "abnahme",
-            "date": "2029",
-            "title": "Abnahme",
-            "text": "Campusnutzung vollständig.",
-            "image": "./assets/marktplatz.png"
-          }
-        ]
-      },
-      {
-        "id": "spielplatz-granschuetz",
-        "icon": "🛝",
-        "title": "Generationsübergreifender Spielplatz Granschütz",
-        "projectType": "Freizeit",
-        "category": "Naherholung & Soziales",
-        "progress": "rot",
-        "status": "Antragstellung",
-        "address": "Sportplatz Granschütz, 06679 Hohenmölsen OT Granschütz",
-        "lat": 51.1735,
-        "lng": 12.1195,
-        "budgetEUR": 420000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Beteiligung",
-            "amount": 50400,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Spielgeräte",
-            "amount": 117600,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Wege und Beläge",
-            "amount": 100800,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Sitz- und Aufenthaltsbereiche",
-            "amount": 75600,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Grün und Bepflanzung",
-            "amount": 42000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 33600,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2027",
-        "end": "2028",
-        "short": "Vor dem Sportplatz in Granschütz entsteht ein generationsübergreifender Spiel- und Aufenthaltsplatz für Kinder, Familien und Seniorinnen und Senioren. Neue Spielgeräte, Sitzbereiche und barrierearme Wege verbessern die Freizeitqualität im Ortsteil.",
-        "why": "Der Förderantrag wurde gestellt; die Bewilligung steht noch aus. Planung, Spielgeräteauswahl und Beteiligung der Ortsteilgemeinschaft benötigen Zeit, bevor Bau und Abnahme erfolgen können.",
-        "traffic": "Während der Bauphase kurzzeitige Sperrung der Freifläche; Sportplatz bleibt über alternative Zugänge nutzbar.",
-        "trades": [
-          "Spielgeräte",
-          "Grünflächen",
-          "Wegebau"
-        ],
-        "companies": [
-          {
-            "id": "spielraum-planungsbuero-gmbh",
-            "name": "SpielRaum Planungsbüro GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Spielplatzplanung",
-              "Sicherheit"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "altstadt-gruenanlagen-kg",
-            "name": "Altstadt Grünanlagen KG",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Stadtgrün",
-              "Pflege"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "pflasterfix-burgenland-gmbh",
-            "name": "PflasterFix Burgenland GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Wegebau",
-              "Pflaster"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "antrag",
-            "date": "2024/25",
-            "title": "Förderantrag",
-            "text": "Antrag beim ALFF Süd.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "planung",
-            "date": "2027",
-            "title": "Planung",
-            "text": "Entwurf und Beteiligung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "bau",
-            "date": "2028",
-            "title": "Realisierung",
-            "text": "Spielgeräte und Freiflächen.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "eroeffnung",
-            "date": "2028 Q4",
-            "title": "Eröffnung",
-            "text": "Freigabe für Öffentlichkeit.",
-            "image": "./assets/quartier.png"
-          }
-        ]
-      },
-      {
-        "id": "starkregen-werschen",
-        "icon": "🌧️",
-        "title": "Starkregenrisikomanagement Ortsteil Werschen",
-        "projectType": "Infrastruktur",
-        "category": "Klimaanpassung",
-        "progress": "rot",
-        "status": "Antragstellung",
-        "address": "Werschen, 06679 Hohenmölsen",
-        "lat": 51.165,
-        "lng": 12.078,
-        "budgetEUR": 1150000,
-        "budgetBreakdown": [
-          {
-            "label": "Gutachten und Planung",
-            "amount": 138000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Entwässerungsbau",
-            "amount": 322000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Rückhalteflächen",
-            "amount": 276000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Wege und Sicherheit",
-            "amount": 207000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Grünordnerische Maßnahmen",
-            "amount": 115000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 92000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2027",
-        "end": "2030",
-        "short": "Im Ortsteil Werschen werden bauliche und grünordnerische Maßnahmen umgesetzt, um Starkregenereignissen entgegenzuwirken. Entwässerung, Rückhalteflächen und sichere Wege sollen Schäden an Gebäuden und Infrastruktur reduzieren.",
-        "why": "Extremwetterereignisse nehmen regional zu; ein ganzheitliches Konzept muss mit Förderprogramm Klima III und Grundstücksverfügbarkeit abgestimmt werden. Die Bewilligung des Antrags steht noch aus.",
-        "traffic": "Bauphasen mit temporären Straßensperrungen in betroffenen Bereichen.",
-        "trades": [
-          "Tiefbau",
-          "Entwässerung",
-          "Grünflächen"
-        ],
-        "companies": [
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Tiefbau",
-              "Entwässerung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "wasserfreizeit-mitteldeutschland-ag",
-            "name": "WasserFreizeit Mitteldeutschland AG",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Wasserbau",
-              "Gutachten"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "altstadt-gruenanlagen-kg",
-            "name": "Altstadt Grünanlagen KG",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Grünordnerung",
-              "Stadtgrün"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "antrag",
-            "date": "2024",
-            "title": "Förderantrag",
-            "text": "Antrag Land Sachsen-Anhalt.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "konzept",
-            "date": "2027",
-            "title": "Risikoanalyse",
-            "text": "Maßnahmenpaket und Priorisierung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "bau",
-            "date": "2028/29",
-            "title": "Umsetzung",
-            "text": "Entwässerung und Rückhalt.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "monitoring",
-            "date": "2030",
-            "title": "Evaluierung",
-            "text": "Wirksamkeitsprüfung.",
-            "image": "./assets/quartier.png"
-          }
-        ]
-      },
-      {
-        "id": "gigabit-ausbau-hohenmoelsen",
-        "icon": "📡",
-        "title": "Gigabitförderung – Breitbandausbau Hohenmölsen",
-        "projectType": "Infrastruktur",
-        "category": "Digitale Infrastruktur",
-        "progress": "gelb",
-        "status": "Ausschreibung",
-        "address": "Stadtgebiet Hohenmölsen und Ortsteile",
-        "lat": 51.1496,
-        "lng": 12.0989,
-        "budgetEUR": 3800000,
-        "budgetBreakdown": [
-          {
-            "label": "Markterkundung und Planung",
-            "amount": 456000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Leitungsbau Kernstadt",
-            "amount": 1064000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Leitungsbau Ortsteile",
-            "amount": 912000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Technik und Anschlüsse",
-            "amount": 684000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Öffentliche Gebäude",
-            "amount": 380000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 304000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2026",
-        "end": "2028",
-        "short": "In Hohenmölsen und den Ortsteilen wird der Gigabit-Ausbau der Telekommunikationsnetze vorangetrieben, um unterversorgte Anschlüsse an schnelles Internet anzubinden. Digitale Teilhabe für Haushalte, Unternehmen und öffentliche Einrichtungen wird damit langfristig gesichert.",
-        "why": "Hoher Nachholbedarf im ländlichen Raum erfordert Markterkundung, Ausschreibung und Vergabe an einen Netzbetreiber. Die Förderung wurde bewirlligt; der Ausbau soll bis Ende 2028 abgeschlossen werden.",
-        "traffic": "Kurzzeitige Einschränkungen durch Leitungsverlegung an Straßenrändern.",
-        "trades": [
-          "Leitungsbau",
-          "Elektro",
-          "Netztechnik"
-        ],
-        "companies": [
-          {
-            "id": "stadtwerke-hohenmoelsen-infrastruktur-gm",
-            "name": "Stadtwerke Hohenmölsen Infrastruktur GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Netzanschluss",
-              "Koordination"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "netzconnect-mitte-gmbh",
-            "name": "NetzConnect Mitte GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Breitband",
-              "Leitungsbau"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elektro-heger-hohenmoelsen-ek",
-            "name": "Elektro Heger Hohenmölsen e.K.",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Hausanschlüsse",
-              "Elektro"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
-        "milestones": [
-          {
-            "key": "bewilligung",
-            "date": "2025",
-            "title": "Förderbewilligung",
-            "text": "Bund-Länder-Gigabitförderung.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "ausschreibung",
-            "date": "2026",
-            "title": "Ausschreibung",
-            "text": "Vergabe Netzbetreiber.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "ausbau",
-            "date": "2027",
-            "title": "Netzausbau",
-            "text": "Leitungsverlegung in Ortsteilen.",
-            "image": "./assets/quartier.png"
-          },
-          {
-            "key": "abschluss",
-            "date": "2028",
-            "title": "Abschluss",
-            "text": "Gigabit-Verfügbarkeit.",
-            "image": "./assets/quartier.png"
-          }
-        ]
+        "nextMilestone": "Konzept",
+        "nextMilestoneDate": "2026/27",
+        "progressPercent": 14,
+        "internalUrgency": "hoch",
+        "internalResponsibility": "Amt für Umwelt und Ordnung",
+        "financingSpentEUR": 109200,
+        "financingOutstandingEUR": 670800
       },
       {
         "id": "feuerwehr-taucha-neubau",
@@ -2697,7 +1508,14 @@
             "text": "Übergabe an Feuerwehr Taucha.",
             "image": "./assets/quartier.png"
           }
-        ]
+        ],
+        "nextMilestone": "Planung",
+        "nextMilestoneDate": "2027",
+        "progressPercent": 5,
+        "internalUrgency": "hoch",
+        "internalResponsibility": "Feuerwehr / Katastrophenschutz",
+        "financingSpentEUR": 97500,
+        "financingOutstandingEUR": 1852500
       }
     ]
   }
