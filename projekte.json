@@ -261,37 +261,37 @@
             "contact": "kommunal@lichtwerk-sachsen.de | 0341 667520"
           }
         ],
-        "image": "./assets/marktplatz.png",
-        "beforeImage": "./assets/marktplatz.png",
-        "afterImage": "./assets/marktplatz.png",
+        "image": "./assets/marktplatz_nachher.png",
+        "beforeImage": "./assets/marktplatz_vorher.png",
+        "afterImage": "./assets/marktplatz_nachher.png",
         "milestones": [
           {
             "key": "planung",
             "date": "2026 Q2",
             "title": "Planung & Beteiligung",
             "text": "Entwurfsplanung, Abstimmung und Bürgerbeteiligung.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/marktplatz_vorher.png"
           },
           {
             "key": "ausschreibung",
             "date": "2026 Q4",
             "title": "Ausschreibung",
             "text": "Vergabe der Bauleistungen und Vorbereitung der Baustelle.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/marktplatz_vorher.png"
           },
           {
             "key": "bau",
             "date": "2027",
             "title": "Bauphase",
             "text": "Umbau der Flächen, Beleuchtung und Begrünung.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/marktplatz_nachher.png"
           },
           {
             "key": "abschluss",
             "date": "Ende 2027",
             "title": "Abschluss",
             "text": "Eröffnung und Inbetriebnahme des neuen Marktplatzes.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/marktplatz_nachher.png"
           }
         ],
         "nextMilestone": "Planung & Beteiligung",
@@ -400,23 +400,23 @@
             "contact": "kontakt@sanitaer-riedel.de | 034441 73044"
           }
         ],
-        "image": "./assets/mondsee.png",
+        "image": "./assets/mondsee_nachher.png",
         "beforeImage": "./assets/mondsee_vorher.png",
-        "afterImage": "./assets/mondsee.png",
+        "afterImage": "./assets/mondsee_nachher.png",
         "milestones": [
           {
             "key": "konzept",
             "date": "2026/27",
             "title": "Konzept",
             "text": "Zielbild, Maßnahmenliste und Kostenschätzung.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/mondsee_vorher.png"
           },
           {
             "key": "umsetzung",
             "date": "2028",
             "title": "Umsetzung",
             "text": "Schrittweise Modernisierung der Infrastruktur.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/mondsee_nachher.png"
           }
         ],
         "nextMilestone": "Konzept",
@@ -525,23 +525,23 @@
             "contact": "anfrage@pflasterfix-blk.de | 03443 821700"
           }
         ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
+        "image": "./assets/agricolastrasse_nachher.png",
+        "beforeImage": "./assets/agricolastrasse_vorher.png",
+        "afterImage": "./assets/agricolastrasse_nachher.png",
         "milestones": [
           {
             "key": "start",
             "date": "2025",
             "title": "Start",
             "text": "Bestandsaufnahme und erste Teilmaßnahmen.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/agricolastrasse_vorher.png"
           },
           {
             "key": "spiel",
             "date": "2026",
             "title": "Spiel- & Grünflächen",
             "text": "Neue Sitzbereiche, Spielgeräte und Wege.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/agricolastrasse_nachher.png"
           }
         ],
         "nextMilestone": "Vorplanung",
@@ -651,37 +651,37 @@
             "contact": "kommunal@klimaform-gmbh.de | 03441 559210"
           }
         ],
-        "image": "./assets/marktplatz.png",
-        "beforeImage": "./assets/marktplatz.png",
-        "afterImage": "./assets/marktplatz.png",
+        "image": "./assets/grundschule_nachher.png",
+        "beforeImage": "./assets/grundschule_vorher.png",
+        "afterImage": "./assets/grundschule_nachher.png",
         "milestones": [
           {
             "key": "vorplanung",
             "date": "2026 Q1",
             "title": "Vorplanung",
             "text": "Energieaudit, Raumkonzept und Fördermittelabstimmung.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/grundschule_vorher.png"
           },
           {
             "key": "bauabschnitt-1",
             "date": "2026 Q4",
             "title": "Bauabschnitt 1",
             "text": "Dach/Fassade und neue Fensteranlagen.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/grundschule_vorher.png"
           },
           {
             "key": "bauabschnitt-2",
             "date": "2027 Q3",
             "title": "Bauabschnitt 2",
             "text": "Innenausbau, Technik und barrierefreie Erschließung.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/grundschule_nachher.png"
           },
           {
             "key": "abschluss",
             "date": "2028",
             "title": "Abschluss & Übergabe",
             "text": "Finale Abnahmen und Inbetriebnahme.",
-            "image": "./assets/marktplatz.png"
+            "image": "./assets/grundschule_nachher.png"
           }
         ],
         "nextMilestone": "Sanierung Räume",
@@ -791,37 +791,37 @@
             "contact": "infrastruktur@stadtwerke-hm.de | 034441 65010"
           }
         ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
+        "image": "./assets/radweg_nachher.png",
+        "beforeImage": "./assets/radweg_vorher.png",
+        "afterImage": "./assets/radweg_nachher.png",
         "milestones": [
           {
             "key": "linie-festlegung",
             "date": "2026 Q4",
             "title": "Linienfestlegung",
             "text": "Festlegung Trasse, Querungspunkte und Flächenbedarf.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/radweg_vorher.png"
           },
           {
             "key": "genehmigung",
             "date": "2027",
             "title": "Genehmigungen",
             "text": "Abschluss Planfeststellung und Förderzusage.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/radweg_vorher.png"
           },
           {
             "key": "bau-start",
             "date": "2028",
             "title": "Baustart",
             "text": "Beginn Tiefbau und Herstellung erster Abschnitte.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/radweg_nachher.png"
           },
           {
             "key": "inbetriebnahme",
             "date": "2029",
             "title": "Inbetriebnahme",
             "text": "Freigabe der Gesamtstrecke für den Radverkehr.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/radweg_nachher.png"
           }
         ],
         "nextMilestone": "Planung",
@@ -931,37 +931,37 @@
             "contact": "kommunal@sanikonzept-ost.de | 03493 733810"
           }
         ],
-        "image": "./assets/mondsee.png",
-        "beforeImage": "./assets/mondsee_vorher.png",
-        "afterImage": "./assets/mondsee.png",
+        "image": "./assets/sporthalle_ost_nachher.png",
+        "beforeImage": "./assets/sporthalle_ost_vorher.png",
+        "afterImage": "./assets/sporthalle_ost_nachher.png",
         "milestones": [
           {
             "key": "bedarfsplanung",
             "date": "2026 Q1",
             "title": "Bedarfsplanung",
             "text": "Abstimmung mit Schulen, Vereinen und Betreiber.",
-            "image": "./assets/mondsee_vorher.png"
+            "image": "./assets/sporthalle_ost_vorher.png"
           },
           {
             "key": "vergabe",
             "date": "2026 Q3",
             "title": "Vergabe",
             "text": "Vergabe Hauptgewerke und Materialbestellung.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/sporthalle_ost_vorher.png"
           },
           {
             "key": "umbau",
             "date": "2027 Q1",
             "title": "Umbauphase",
             "text": "Bauarbeiten in Halle und Nebenräumen.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/sporthalle_ost_nachher.png"
           },
           {
             "key": "wiedereroeffnung",
             "date": "2027 Q4",
             "title": "Wiedereröffnung",
             "text": "Abnahme, Inbetriebnahme und Freigabe für den Betrieb.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/sporthalle_ost_nachher.png"
           }
         ],
         "nextMilestone": "Modernisierung",
@@ -971,142 +971,6 @@
         "internalResponsibility": "Amt für Schule, Sport und Kultur",
         "financingSpentEUR": 441000,
         "financingOutstandingEUR": 539000
-      },
-      {
-        "id": "rathaus-barrierefrei",
-        "icon": "🏛️",
-        "title": "Barrierearmes Rathaus – Errichtung eines Aufzugs",
-        "projectType": "Verwaltung",
-        "category": "Städtebau & Zentrum",
-        "progress": "gelb",
-        "status": "Ausschreibung",
-        "address": "Markt 1, 06679 Hohenmölsen",
-        "lat": 51.1497,
-        "lng": 12.0986,
-        "budgetEUR": 950000,
-        "budgetBreakdown": [
-          {
-            "label": "Planung und Genehmigung",
-            "amount": 114000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Aufzugtechnik und Maschinenbau",
-            "amount": 266000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Einbau und Statik",
-            "amount": 228000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Elektro und Steuerung",
-            "amount": 171000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Barrierefreie Erschließung",
-            "amount": 95000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          },
-          {
-            "label": "Reserve/Risikopuffer",
-            "amount": 76000,
-            "note": "Planwert gemäß Kostenschätzung und Förderabrechnung."
-          }
-        ],
-        "start": "2026",
-        "end": "2028",
-        "short": "Das Rathaus wird durch einen barrierearmen Aufzug und angepasste Erschließung für alle Nutzer zugänglich gemacht. Damit können Verwaltungsdienstleistungen, Beratungen und öffentliche Termine künftig ohne Hindernisse wahrgenommen werden.",
-        "why": "Der historische Rathausbau erfüllt heute nur eingeschränkt Anforderungen an Barrierefreiheit und Inklusion. Die Umsetzung erfolgt in Abstimmung mit Denkmalschutz, Technikplanung und Nutzerbedarf, wodurch eine längere Planungs- und Vergabephase notwendig ist.",
-        "traffic": "Während der Bauphase zeitweise eingeschränkte Zufahrt am Markt; barrierefreie Alternativwege werden ausgeschildert.",
-        "trades": [
-          "Innenausbau",
-          "Aufzugtechnik",
-          "Elektro"
-        ],
-        "companies": [
-          {
-            "id": "elsterbau-tief--und-strassenbau-gmbh",
-            "name": "ElsterBau Tief- und Straßenbau GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Tiefbau",
-              "Baustelleneinrichtung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "aufzugservice-mitte-gmbh",
-            "name": "AufzugService Mitte GmbH",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": false,
-            "services": [
-              "Aufzugtechnik",
-              "Wartung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          },
-          {
-            "id": "elektro-heger-hohenmoelsen-ek",
-            "name": "Elektro Heger Hohenmölsen e.K.",
-            "ceo": "N.N.",
-            "address": "06679 Hohenmölsen bzw. Region Burgenlandkreis",
-            "local": true,
-            "services": [
-              "Elektroinstallation",
-              "Steuerung"
-            ],
-            "about": "Beteiligtes Unternehmen bzw. Fachplanung für kommunale Maßnahmen im Burgenlandkreis.",
-            "contact": "info@stadt-hohenmoelsen.de | 034441 420"
-          }
-        ],
-        "image": "./assets/marktplatz.png",
-        "beforeImage": "./assets/marktplatz.png",
-        "afterImage": "./assets/marktplatz.png",
-        "milestones": [
-          {
-            "key": "planung",
-            "date": "2025 Q4",
-            "title": "Planung vergeben",
-            "text": "Allgemeine Planungsleistungen wurden ausgeschrieben und vergeben.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "ausschreibung",
-            "date": "2026 Q2",
-            "title": "Ausführungsplanung",
-            "text": "Technische Detailplanung und Vergabevorbereitung.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "bau",
-            "date": "2027",
-            "title": "Einbau Aufzug",
-            "text": "Bauphase im Rathausgebäude.",
-            "image": "./assets/marktplatz.png"
-          },
-          {
-            "key": "abschluss",
-            "date": "2028",
-            "title": "Abnahme",
-            "text": "Inbetriebnahme und Freigabe für alle Nutzer.",
-            "image": "./assets/marktplatz.png"
-          }
-        ],
-        "nextMilestone": "Planung",
-        "nextMilestoneDate": "2026",
-        "progressPercent": 45,
-        "internalUrgency": "mittel",
-        "internalResponsibility": "Hauptamt",
-        "financingSpentEUR": 427500,
-        "financingOutstandingEUR": 522500
       },
       {
         "id": "ernst-thaelmann-gruene-achse",
@@ -1204,37 +1068,37 @@
             "contact": "info@stadt-hohenmoelsen.de | 034441 420"
           }
         ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
+        "image": "./assets/gruene_achse_nachher.png",
+        "beforeImage": "./assets/gruene_achse_vorher.png",
+        "afterImage": "./assets/gruene_achse_nachher.png",
         "milestones": [
           {
             "key": "vorplanung",
             "date": "2025",
             "title": "Vorplanung",
             "text": "Abstimmung mit Bauausschuss und Fachbehörden.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/gruene_achse_vorher.png"
           },
           {
             "key": "abschnitt-1",
             "date": "2026",
             "title": "Bauabschnitt 1",
             "text": "Erster Abschnitt Friedensstraße bis Mitte.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/gruene_achse_vorher.png"
           },
           {
             "key": "abschnitt-2-3",
             "date": "2027",
             "title": "Bauabschnitte 2–3",
             "text": "Fortführung der Grün- und Wegmaßnahmen.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/gruene_achse_nachher.png"
           },
           {
             "key": "abschluss",
             "date": "2028",
             "title": "Bauabschnitt 4",
             "text": "Fertigstellung bis Wilhelm-Pieck-Straße.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/gruene_achse_nachher.png"
           }
         ],
         "nextMilestone": "Konzept",
@@ -1340,37 +1204,37 @@
             "contact": "info@stadt-hohenmoelsen.de | 034441 420"
           }
         ],
-        "image": "./assets/mondsee.png",
-        "beforeImage": "./assets/mondsee.png",
-        "afterImage": "./assets/mondsee.png",
+        "image": "./assets/stadtpark_nachher.png",
+        "beforeImage": "./assets/stadtpark_vorher.png",
+        "afterImage": "./assets/stadtpark_nachher.png",
         "milestones": [
           {
             "key": "konzept",
             "date": "2026",
             "title": "Konzept und Planung",
             "text": "Planungsleistungen in Vorbereitung.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/stadtpark_vorher.png"
           },
           {
             "key": "pflege",
             "date": "2027",
             "title": "Baum- und Gehölzpflege",
             "text": "Aufforstung und Bestandssicherung.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/stadtpark_vorher.png"
           },
           {
             "key": "rekultivierung",
             "date": "2028",
             "title": "Streuobst und Anlagen",
             "text": "Aufwertung historischer Parkanlagen.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/stadtpark_nachher.png"
           },
           {
             "key": "freigabe",
             "date": "2029",
             "title": "Gesamtübergabe",
             "text": "Park als durchgängiges Erholungsgebiet.",
-            "image": "./assets/mondsee.png"
+            "image": "./assets/stadtpark_nachher.png"
           }
         ],
         "nextMilestone": "Konzept",
@@ -1476,37 +1340,37 @@
             "contact": "info@stadt-hohenmoelsen.de | 034441 420"
           }
         ],
-        "image": "./assets/quartier.png",
-        "beforeImage": "./assets/quartier.png",
-        "afterImage": "./assets/quartier.png",
+        "image": "./assets/feuerwehr_taucha_nachher.png",
+        "beforeImage": "./assets/feuerwehr_taucha_vorher.png",
+        "afterImage": "./assets/feuerwehr_taucha_nachher.png",
         "milestones": [
           {
             "key": "standort",
             "date": "2026/27",
             "title": "Standort und Baurecht",
             "text": "Ergänzungssatzung Taucha.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/feuerwehr_taucha_vorher.png"
           },
           {
             "key": "foerderung",
             "date": "2028",
             "title": "Förderantrag",
             "text": "Antrag Feuerwehrförderung.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/feuerwehr_taucha_vorher.png"
           },
           {
             "key": "bau",
             "date": "2029/30",
             "title": "Neubau",
             "text": "Gerätehaus und Ausbau.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/feuerwehr_taucha_nachher.png"
           },
           {
             "key": "inbetriebnahme",
             "date": "2031",
             "title": "Inbetriebnahme",
             "text": "Übergabe an Feuerwehr Taucha.",
-            "image": "./assets/quartier.png"
+            "image": "./assets/feuerwehr_taucha_nachher.png"
           }
         ],
         "nextMilestone": "Planung",
