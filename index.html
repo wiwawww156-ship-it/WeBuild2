@@ -44,7 +44,8 @@
       visibility: hidden !important;
       pointer-events: none !important;
     }
-    #adminLoginModal {
+    #adminLoginModal,
+    #adminNewProjectModal {
       z-index: 10000 !important;
     }
     body.login-modal-open {
@@ -65,14 +66,14 @@
           <span id="location-name" class="font-extrabold text-lg md:text-xl tracking-tight truncate text-wb-primary2"></span>
         </div>
         <div class="flex gap-2 md:gap-3">
+          <button id="adminLogoutBtn" type="button" onclick="logoutAdmin()"
+            class="hidden text-sm font-semibold bg-white text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-50 border border-slate-200">
+            Ausloggen
+          </button>
           <button id="modeToggleBtn" onclick="toggleMode()"
             class="text-sm font-semibold bg-white text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-50 flex items-center gap-2 border border-slate-200">
             <span id="modeToggleIcon" class="text-base">🏛️</span>
             <span id="modeToggleLabel" class="hidden md:inline">Verwaltung</span>
-          </button>
-          <button onclick="readAloud()"
-            class="text-sm font-medium bg-wb-soft text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-1 border border-slate-200">
-            🔊 <span class="hidden md:inline">Vorlesen</span>
           </button>
         </div>
       </div>
@@ -82,8 +83,9 @@
   <div id="adminLoginModal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminLoginTitle">
     <div class="absolute inset-0 bg-slate-900/45" onclick="closeAdminLoginModal()"></div>
     <div class="relative w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-xl p-5 md:p-6">
-      <h2 id="adminLoginTitle" class="text-lg font-bold text-slate-900">Verwaltung</h2>
-      <p class="text-sm text-slate-500 mt-1">Bitte anmelden, um die Verwaltungsansicht zu öffnen.</p>
+      <h2 id="adminLoginTitle" class="text-lg font-bold text-slate-900">Anmeldung</h2>
+      <p class="text-base font-semibold text-slate-800 mt-2">Administration</p>
+      <p class="text-sm text-slate-500 mt-1">Bitte geben Sie Benutzername und Passwort ein.</p>
       <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); submitAdminLogin();">
         <div>
           <label for="adminLoginUser" class="text-xs font-semibold text-slate-700">Benutzername</label>
@@ -123,6 +125,10 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button onclick="openNewProjectModal()"
+              class="text-sm font-semibold bg-wb-primary text-white rounded-xl px-4 py-2.5 hover:bg-wb-primary2">
+              + Neues Projekt
+            </button>
             <button onclick="copyExportJson()"
               class="text-sm font-semibold bg-white border border-slate-200 rounded-xl px-4 py-2.5 hover:bg-slate-50">
               JSON exportieren
@@ -134,37 +140,28 @@
           </div>
         </div>
 
-        <div class="mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div class="lg:col-span-2 space-y-4">
-            <section class="rounded-xl border border-slate-200 p-4">
-              <div class="text-sm font-semibold text-slate-900">Zuletzt fertiggestellt</div>
-              <div class="text-xs text-slate-500 mt-0.5">Automatisch aus Projektänderungen (hoher Fortschritt / grüne Ampel).</div>
-              <div id="adminActivityCompleted" class="mt-3 space-y-2"></div>
-            </section>
-            <section class="rounded-xl border border-slate-200 p-4">
-              <div class="text-sm font-semibold text-slate-900">Zuletzt begonnen</div>
-              <div class="text-xs text-slate-500 mt-0.5">Neue Bauphase oder gestarteter Projektstatus.</div>
-              <div id="adminActivityStarted" class="mt-3 space-y-2"></div>
-            </section>
-            <section class="rounded-xl border border-slate-200 p-4">
-              <div class="text-sm font-semibold text-slate-900">Zuletzt geänderter Projektstatus</div>
-              <div class="text-xs text-slate-500 mt-0.5">Statusänderungen an Projekten in Echtzeit.</div>
-              <div id="adminActivityStatus" class="mt-3 space-y-2"></div>
-            </section>
-          </div>
+        <div class="mt-6 space-y-6">
+          <section class="rounded-xl border border-slate-200 p-4 md:p-5">
+            <div class="text-sm font-semibold text-slate-900">Ampel-Verteilung</div>
+            <div class="text-xs text-slate-500 mt-0.5">Grün = abgeschlossen · Gelb = begonnen · Rot = Planungsphase.</div>
+            <div id="adminAmpelDonut" class="mt-4 w-full"></div>
+            <div id="adminYearSpending" class="mt-4 pt-4 border-t border-slate-100"></div>
+          </section>
 
-          <div class="space-y-4">
-            <section class="rounded-xl border border-slate-200 p-4">
-              <div class="text-sm font-semibold text-slate-900">Ampel-Verteilung</div>
-              <div class="text-xs text-slate-500 mt-0.5">Anteil aller Projekte nach Baufortschritt.</div>
-              <div id="adminAmpelDonut" class="mt-4"></div>
-            </section>
-            <section class="rounded-xl border border-slate-200 p-4">
-              <div class="text-sm font-semibold text-slate-900">Wichtigste anstehende Termine</div>
-              <div class="text-xs text-slate-500 mt-0.5">Nächste Meilensteine über alle Projekte.</div>
-              <div id="adminUpcomingDates" class="mt-3 space-y-2"></div>
-            </section>
-          </div>
+          <section class="rounded-xl border border-slate-200 p-4 md:p-5">
+            <div class="text-sm font-semibold text-slate-900">Wichtigste anstehende Termine</div>
+            <div class="text-xs text-slate-500 mt-0.5">Die drei nächsten Meilensteine über alle Projekte.</div>
+            <div id="adminUpcomingDates" class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+          </section>
+
+          <section class="rounded-xl border border-slate-200 p-4 md:p-5">
+            <div class="text-sm font-semibold text-slate-900">Projektaktivität</div>
+            <div class="text-xs text-slate-500 mt-0.5">Reiter auswählen und zum Ausklappen erneut klicken.</div>
+            <div id="adminActivityTabs" class="mt-3 flex flex-wrap gap-2"></div>
+            <div id="adminActivityPanel" class="hidden mt-3 pt-3 border-t border-slate-100">
+              <div id="adminActivityContent" class="space-y-2"></div>
+            </div>
+          </section>
         </div>
       </div>
 
@@ -210,15 +207,15 @@
       <p class="mt-2 text-xs text-slate-600 text-center flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span>
-          <span>grün = weit fortgeschritten</span>
+          <span>grün = abgeschlossen</span>
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-          <span>gelb = in Arbeit</span>
+          <span>gelb = begonnen</span>
         </span>
         <span class="inline-flex items-center gap-1.5">
           <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span>
-          <span>rot = früher Stand</span>
+          <span>rot = Planungsphase</span>
         </span>
       </p>
 
@@ -286,7 +283,13 @@
             <div class="text-2xl font-bold mt-1" id="detail-title"></div>
             <div class="text-sm text-slate-600 mt-2" id="detail-address"></div>
           </div>
-          <button onclick="closeDetail()" class="text-sm font-medium text-slate-600 hover:text-wb-primary2">Zurück</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="readAloud()"
+              class="text-sm font-medium bg-wb-soft text-slate-700 px-3 py-1.5 rounded-lg hover:bg-slate-100 flex items-center gap-1.5 border border-slate-200">
+              🔊 <span class="hidden sm:inline">Vorlesen</span>
+            </button>
+            <button type="button" onclick="closeDetail()" class="text-sm font-medium text-slate-600 hover:text-wb-primary2">Zurück</button>
+          </div>
         </div>
         <div class="p-4 md:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div class="md:col-span-2">
@@ -305,24 +308,14 @@
                   <button id="baHandleBtn" type="button"
                     class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-white/95 border border-slate-200 shadow-md flex items-center justify-center text-wb-primary2 hover:bg-white transition-colors"
                     aria-label="Vorher/Nachher-Vergleich verschieben">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M8 7l-4 4 4 4"/><path d="M16 7l4 4-4 4"/>
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/>
+                      <circle cx="9" cy="7" r="1.5"/><circle cx="15" cy="7" r="1.5"/>
+                      <circle cx="9" cy="17" r="1.5"/><circle cx="15" cy="17" r="1.5"/>
                     </svg>
                   </button>
                 </div>
               </div>
-
-              <button id="milestone-prev-btn" type="button" onclick="navigateMilestone(-1)"
-                class="absolute left-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:bg-white hover:text-wb-primary2 transition-colors hidden"
-                aria-label="Vorherige Etappe">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-              </button>
-              <button id="milestone-next-btn" type="button" onclick="navigateMilestone(1)"
-                class="absolute right-2 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/90 border border-slate-200 shadow-sm flex items-center justify-center text-slate-700 hover:bg-white hover:text-wb-primary2 transition-colors hidden"
-                aria-label="Nächste Etappe">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-              </button>
-              <div id="milestone-counter" class="absolute bottom-2 right-2 z-30 px-2 py-0.5 rounded-full bg-black/50 text-white text-[11px] font-medium hidden"></div>
             </div>
             <div id="milestone-caption" class="mt-2 text-xs text-slate-500"></div>
 
@@ -330,7 +323,7 @@
               <div class="flex items-end justify-between gap-4">
                 <div>
                   <div class="font-semibold">Zeitstrahl</div>
-                  <div class="text-xs text-slate-500 mt-1">Klicke eine Etappe – Bild & Text wechseln.</div>
+                  <div class="text-xs text-slate-500 mt-1">Projektphasen im Überblick – unabhängig vom Bild.</div>
                 </div>
                 <div class="text-xs text-slate-500">↔ scroll</div>
               </div>
@@ -361,11 +354,7 @@
           </div>
           <div class="md:col-span-1">
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
-              <div class="flex items-center justify-between gap-3">
-                <div class="font-semibold">Infos</div>
-                <button id="detail-fav-btn" onclick="toggleFavorite(activeProjectId)"
-                  class="text-sm font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-white hover:bg-slate-100"></button>
-              </div>
+              <div class="font-semibold">Infos</div>
               <div class="mt-3 space-y-2 text-sm">
                 <div class="flex justify-between gap-3"><span class="text-slate-500">Status</span><span id="detail-status" class="font-medium"></span></div>
                 <div class="flex justify-between gap-3"><span class="text-slate-500">Baufortschritt</span><span id="detail-progress" class="font-medium"></span></div>
@@ -424,6 +413,98 @@
     </div>
   </main>
 
+  <div id="adminNewProjectModal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminNewProjectTitle">
+    <div class="absolute inset-0 bg-slate-900/45" onclick="closeNewProjectModal()"></div>
+    <div class="relative w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-xl p-5 md:p-6 max-h-[90vh] overflow-y-auto">
+      <h2 id="adminNewProjectTitle" class="text-lg font-bold text-slate-900">Neues Projekt anlegen</h2>
+      <p class="text-sm text-slate-500 mt-1">Das Projekt wird im Browser gespeichert und in der Bürgeransicht sichtbar.</p>
+      <form class="mt-4 space-y-3" onsubmit="event.preventDefault(); submitNewProject();">
+        <div>
+          <label for="newProjectTitle" class="text-xs font-semibold text-slate-700">Titel *</label>
+          <input id="newProjectTitle" type="text" required
+            class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+            placeholder="z. B. Neubau Spielplatz Nord" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newProjectType" class="text-xs font-semibold text-slate-700">Art</label>
+            <input id="newProjectType" type="text"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="z. B. Freiraum" />
+          </div>
+          <div>
+            <label for="newProjectCategory" class="text-xs font-semibold text-slate-700">Kategorie</label>
+            <input id="newProjectCategory" type="text"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="z. B. Stadtentwicklung" />
+          </div>
+        </div>
+        <div>
+          <label for="newProjectAddress" class="text-xs font-semibold text-slate-700">Adresse</label>
+          <input id="newProjectAddress" type="text"
+            class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+            placeholder="Straße, 06679 Hohenmölsen" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newProjectLat" class="text-xs font-semibold text-slate-700">Lat</label>
+            <input id="newProjectLat" type="number" step="any"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="51.15" />
+          </div>
+          <div>
+            <label for="newProjectLng" class="text-xs font-semibold text-slate-700">Lng</label>
+            <input id="newProjectLng" type="number" step="any"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="12.10" />
+          </div>
+        </div>
+        <div>
+          <label for="newProjectStatus" class="text-xs font-semibold text-slate-700">Projektstatus *</label>
+          <select id="newProjectStatus" required
+            class="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring">
+            <option value="In Planung">In Planung (rot)</option>
+            <option value="Konzeptphase">Konzeptphase (rot)</option>
+            <option value="Im Bau">Im Bau (gelb)</option>
+            <option value="Laufend">Laufend (gelb)</option>
+            <option value="Abgeschlossen">Abgeschlossen (grün)</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="newProjectStart" class="text-xs font-semibold text-slate-700">Start (Jahr)</label>
+            <input id="newProjectStart" type="text"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="2026" />
+          </div>
+          <div>
+            <label for="newProjectEnd" class="text-xs font-semibold text-slate-700">Ende (Jahr)</label>
+            <input id="newProjectEnd" type="text"
+              class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+              placeholder="2028" />
+          </div>
+        </div>
+        <div>
+          <label for="newProjectShort" class="text-xs font-semibold text-slate-700">Kurzbeschreibung</label>
+          <textarea id="newProjectShort" rows="2"
+            class="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-wb-ring"
+            placeholder="Kurze Beschreibung für die Bürgeransicht …"></textarea>
+        </div>
+        <div id="newProjectError" class="hidden text-xs text-red-600 font-medium"></div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeNewProjectModal()"
+            class="flex-1 text-sm font-semibold bg-white border border-slate-200 rounded-xl py-2.5 hover:bg-slate-50">
+            Abbrechen
+          </button>
+          <button type="submit"
+            class="flex-1 text-sm font-semibold bg-wb-primary text-white rounded-xl py-2.5 hover:bg-wb-primary2">
+            Projekt anlegen
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     let APP_MODE = 'citizen'; // 'citizen' | 'admin'
     let DATA = null;
@@ -435,17 +516,26 @@
     let map = null;
     let markersById = new Map();
 
-    const FAVORITES_KEY = 'webuild:favorites:v1';
     const SUBSCRIPTIONS_KEY = 'webuild:subscriptions:v1';
     const PROPOSALS_KEY = 'webuild:citizen-proposals:v1';
     const ADMIN_OVERRIDES_KEY = 'webuild:admin-overrides:v1';
     const ADMIN_ACTIVITY_KEY = 'webuild:admin-activity:v1';
+    const ADMIN_NEW_PROJECTS_KEY = 'webuild:admin-new-projects:v1';
+    const ADMIN_DELETED_KEY = 'webuild:admin-deleted:v1';
     const ADMIN_AUTH_KEY = 'webuild:admin-auth:v1';
     const ADMIN_CREDENTIALS = { username: 'HHM-1', password: 'Test1234' };
 
-    function getFavorites() {
+    const ADMIN_ACTIVITY_TABS = [
+      { type: 'completed', label: 'Zuletzt fertiggestellt' },
+      { type: 'started', label: 'Zuletzt begonnen' },
+      { type: 'status', label: 'Zuletzt geänderter Status' }
+    ];
+    let adminActivitySelectedTab = null;
+    let adminActivityExpanded = false;
+
+    function getAdminNewProjects() {
       try {
-        const raw = localStorage.getItem(FAVORITES_KEY);
+        const raw = localStorage.getItem(ADMIN_NEW_PROJECTS_KEY);
         const arr = raw ? JSON.parse(raw) : [];
         return Array.isArray(arr) ? arr : [];
       } catch {
@@ -453,12 +543,199 @@
       }
     }
 
-    function setFavorites(ids) {
-      localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids.slice(0, 3)));
+    function setAdminNewProjects(rows) {
+      localStorage.setItem(ADMIN_NEW_PROJECTS_KEY, JSON.stringify(rows));
     }
 
-    function isFavorite(id) {
-      return getFavorites().includes(id);
+    function getAdminDeletedIds() {
+      try {
+        const raw = localStorage.getItem(ADMIN_DELETED_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function setAdminDeletedIds(ids) {
+      localStorage.setItem(ADMIN_DELETED_KEY, JSON.stringify(ids));
+    }
+
+    function isAdminCreatedProject(id) {
+      return getAdminNewProjects().some(r => r.id === id);
+    }
+
+    function slugifyProjectId(title) {
+      return String(title || '')
+        .toLowerCase()
+        .trim()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '')
+        .slice(0, 48) || 'projekt';
+    }
+
+    function parseYearHint(value) {
+      const m = String(value || '').match(/\d{4}/);
+      return m ? parseInt(m[0], 10) : null;
+    }
+
+    function ampelFromStatus(status) {
+      const s = String(status || '').toLowerCase();
+      if (/abgeschlossen|fertiggestellt|beendet/i.test(s)) return 'grün';
+      if (/bau|laufend|umsetzung|ausführung|ausschreibung|angefangen|begonnen/i.test(s)) return 'gelb';
+      if (/planung|konzept|genehmigung|vorbereitung/i.test(s)) return 'rot';
+      return 'rot';
+    }
+
+    function projectActiveInYear(p, year) {
+      const startY = parseYearHint(p.start);
+      const endY = parseYearHint(p.end);
+      if (startY && endY) return startY <= year && endY >= year;
+      if (startY) return startY <= year;
+      if (endY) return endY >= year;
+      return true;
+    }
+
+    function getCurrentYearSpending() {
+      const year = new Date().getFullYear();
+      let total = 0;
+      let count = 0;
+      PROJECTS.forEach(p => {
+        if (!projectActiveInYear(p, year)) return;
+        const spent = Number(p.financingSpentEUR);
+        if (Number.isFinite(spent)) {
+          total += spent;
+          count += 1;
+        }
+      });
+      return { year, total, count };
+    }
+
+    function openNewProjectModal() {
+      const modal = document.getElementById('adminNewProjectModal');
+      const err = document.getElementById('newProjectError');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      document.body.classList.add('login-modal-open');
+      if (err) {
+        err.classList.add('hidden');
+        err.textContent = '';
+      }
+      const year = String(new Date().getFullYear());
+      const titleEl = document.getElementById('newProjectTitle');
+      if (titleEl) titleEl.value = '';
+      const startEl = document.getElementById('newProjectStart');
+      if (startEl) startEl.value = year;
+      document.getElementById('newProjectEnd').value = '';
+      document.getElementById('newProjectType').value = '';
+      document.getElementById('newProjectCategory').value = '';
+      document.getElementById('newProjectAddress').value = '';
+      document.getElementById('newProjectLat').value = '';
+      document.getElementById('newProjectLng').value = '';
+      document.getElementById('newProjectStatus').value = 'In Planung';
+      document.getElementById('newProjectShort').value = '';
+      setTimeout(() => titleEl?.focus(), 50);
+    }
+
+    function closeNewProjectModal() {
+      const modal = document.getElementById('adminNewProjectModal');
+      if (modal) modal.classList.add('hidden');
+      document.body.classList.remove('login-modal-open');
+    }
+
+    function submitNewProject() {
+      const title = (document.getElementById('newProjectTitle')?.value || '').trim();
+      const err = document.getElementById('newProjectError');
+      if (!title) {
+        if (err) {
+          err.textContent = 'Bitte einen Titel eingeben.';
+          err.classList.remove('hidden');
+        }
+        return;
+      }
+      let id = slugifyProjectId(title);
+      const existingIds = new Set(TABLE_ROWS.map(r => r.id));
+      if (existingIds.has(id)) {
+        let n = 2;
+        while (existingIds.has(`${id}-${n}`)) n += 1;
+        id = `${id}-${n}`;
+      }
+      const status = (document.getElementById('newProjectStatus')?.value || 'In Planung').trim();
+      const progress = ampelFromStatus(status);
+      const latRaw = document.getElementById('newProjectLat')?.value;
+      const lngRaw = document.getElementById('newProjectLng')?.value;
+      const center = DATA?.config?.defaultCenter || { lat: 51.1496, lng: 12.0989 };
+      const row = {
+        id,
+        icon: '🏗️',
+        title,
+        projectType: (document.getElementById('newProjectType')?.value || '').trim() || 'Sonstiges',
+        category: (document.getElementById('newProjectCategory')?.value || '').trim() || 'Stadtentwicklung',
+        progress,
+        progressPercent: progress === 'grün' ? 100 : progress === 'gelb' ? 35 : 0,
+        status,
+        address: (document.getElementById('newProjectAddress')?.value || '').trim(),
+        lat: latRaw === '' || latRaw === null ? center.lat : Number(latRaw),
+        lng: lngRaw === '' || lngRaw === null ? center.lng : Number(lngRaw),
+        budgetEUR: null,
+        budgetBreakdown: [],
+        start: (document.getElementById('newProjectStart')?.value || '').trim(),
+        end: (document.getElementById('newProjectEnd')?.value || '').trim(),
+        short: (document.getElementById('newProjectShort')?.value || '').trim() || 'Neues Stadtentwicklungsprojekt – Details folgen.',
+        why: '',
+        traffic: '',
+        trades: [],
+        companies: [],
+        image: '',
+        beforeImage: '',
+        afterImage: '',
+        milestones: [],
+        nextMilestone: '',
+        nextMilestoneDate: '',
+        internalUrgency: 'mittel',
+        internalResponsibility: '',
+        financingSpentEUR: 0,
+        financingOutstandingEUR: null,
+        adminCreated: true
+      };
+      const newProjects = getAdminNewProjects();
+      newProjects.push(row);
+      setAdminNewProjects(newProjects);
+      TABLE_ROWS.push(row);
+      DATA.table.rows = TABLE_ROWS;
+      syncProjectsFromRows();
+      pushAdminActivity({
+        type: 'started',
+        projectId: id,
+        title,
+        detail: `Neues Projekt angelegt · ${status}`
+      });
+      closeNewProjectModal();
+      renderAdmin();
+      if (APP_MODE === 'citizen') render();
+    }
+
+    function deleteAdminProject(projectId) {
+      const p = PROJECTS.find(x => x.id === projectId);
+      if (!p) return;
+      const label = p.title || projectId;
+      if (!confirm(`Projekt „${label}“ wirklich entfernen?`)) return;
+      const deleted = getAdminDeletedIds();
+      if (!deleted.includes(projectId)) deleted.push(projectId);
+      setAdminDeletedIds(deleted);
+      if (isAdminCreatedProject(projectId)) {
+        const remaining = getAdminNewProjects().filter(r => r.id !== projectId);
+        setAdminNewProjects(remaining);
+      }
+      TABLE_ROWS = TABLE_ROWS.filter(r => r.id !== projectId);
+      DATA.table.rows = TABLE_ROWS;
+      const overrides = getAdminOverrides();
+      delete overrides[projectId];
+      setAdminOverrides(overrides);
+      syncProjectsFromRows();
+      renderAdmin();
+      if (APP_MODE === 'citizen') render();
     }
 
     function getSubscriptions() {
@@ -487,20 +764,6 @@
 
     function setCitizenProposals(items) {
       localStorage.setItem(PROPOSALS_KEY, JSON.stringify(items));
-    }
-
-    function toggleFavorite(id) {
-      if (!id) return;
-      const favs = getFavorites();
-      const idx = favs.indexOf(id);
-      if (idx >= 0) favs.splice(idx, 1);
-      else {
-        if (favs.length >= 3) favs.pop();
-        favs.unshift(id);
-      }
-      setFavorites(favs);
-      render();
-      if (activeProjectId) openDetail(activeProjectId, { scroll: false });
     }
 
     function formatEUR(value) {
@@ -591,6 +854,17 @@
       sessionStorage.setItem(ADMIN_AUTH_KEY, '1');
     }
 
+    function clearAdminAuthenticated() {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+    }
+
+    function logoutAdmin() {
+      clearAdminAuthenticated();
+      closeDetail();
+      setMode('citizen');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function openAdminLoginModal() {
       const modal = document.getElementById('adminLoginModal');
       const err = document.getElementById('adminLoginError');
@@ -637,6 +911,9 @@
       // top-right toggle label/icon
       document.getElementById('modeToggleIcon').textContent = isAdmin ? '👥' : '🏛️';
       document.getElementById('modeToggleLabel').textContent = isAdmin ? 'Bürger' : 'Verwaltung';
+
+      const logoutBtn = document.getElementById('adminLogoutBtn');
+      if (logoutBtn) logoutBtn.classList.toggle('hidden', !isAdmin);
 
       // panels
       document.getElementById('admin-view').classList.toggle('hidden', !isAdmin);
@@ -738,9 +1015,6 @@
         tradesWrap.appendChild(el);
       });
 
-      const favBtn = document.getElementById('detail-fav-btn');
-      favBtn.textContent = isFavorite(id) ? '★ Entfernen' : '☆ Favorit';
-
       if (opts.scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -761,12 +1035,6 @@
       const img = document.getElementById('detail-image');
       const baLayer = document.getElementById('ba-layer');
       const cap = document.getElementById('milestone-caption');
-      const prevBtn = document.getElementById('milestone-prev-btn');
-      const nextBtn = document.getElementById('milestone-next-btn');
-      const counter = document.getElementById('milestone-counter');
-
-      const milestones = p.milestones || [];
-      const ms = getActiveMilestone(p);
       const baMode = hasBeforeAfter(p);
 
       if (baMode) {
@@ -782,10 +1050,11 @@
         syncBeforeAfterLayout();
         beforeEl.addEventListener('load', syncBeforeAfterLayout, { once: true });
         afterEl.addEventListener('load', syncBeforeAfterLayout, { once: true });
+        cap.textContent = 'Ziehe den Regler auf dem Bild für Vorher/Nachher';
       } else {
         baLayer?.classList.add('hidden');
         img.classList.remove('hidden');
-        const src = ms?.image || p.image || '';
+        const src = (p.image || '').trim();
         if (src) {
           img.src = src;
           img.alt = p.title || '';
@@ -793,59 +1062,8 @@
           img.removeAttribute('src');
           img.alt = '';
         }
+        cap.textContent = '';
       }
-
-      if (ms) {
-        const parts = [ms.date, ms.title].filter(Boolean);
-        const baHint = baMode ? ' · Ziehe das Icon auf dem Bild für Vorher/Nachher' : '';
-        cap.textContent = parts.length ? `Etappe: ${parts.join(' – ')}${baHint}` : (baMode ? 'Ziehe das Icon auf dem Bild für Vorher/Nachher' : '');
-      } else {
-        cap.textContent = baMode ? 'Ziehe das Icon auf dem Bild für Vorher/Nachher' : '';
-      }
-
-      const showNav = milestones.length > 1;
-      const activeKey = ms?.key || '';
-      const activeIdx = milestones.findIndex(m => (m.key || '') === activeKey);
-
-      if (prevBtn) {
-        prevBtn.classList.toggle('hidden', !showNav);
-        prevBtn.disabled = !showNav || activeIdx <= 0;
-        prevBtn.classList.toggle('opacity-40', prevBtn.disabled);
-        prevBtn.classList.toggle('pointer-events-none', prevBtn.disabled);
-      }
-      if (nextBtn) {
-        nextBtn.classList.toggle('hidden', !showNav);
-        nextBtn.disabled = !showNav || activeIdx >= milestones.length - 1;
-        nextBtn.classList.toggle('opacity-40', nextBtn.disabled);
-        nextBtn.classList.toggle('pointer-events-none', nextBtn.disabled);
-      }
-      if (counter) {
-        if (showNav && activeIdx >= 0) {
-          counter.textContent = `${activeIdx + 1} / ${milestones.length}`;
-          counter.classList.remove('hidden');
-        } else {
-          counter.classList.add('hidden');
-        }
-      }
-    }
-
-    function navigateMilestone(delta) {
-      if (!activeProjectId) return;
-      const p = PROJECTS.find(x => x.id === activeProjectId);
-      if (!p?.milestones?.length) return;
-
-      const milestones = p.milestones;
-      const active = getActiveMilestone(p);
-      const activeKey = active?.key || '';
-      let idx = milestones.findIndex(m => (m.key || '') === activeKey);
-      if (idx < 0) idx = 0;
-
-      const nextIdx = idx + delta;
-      if (nextIdx < 0 || nextIdx >= milestones.length) return;
-
-      const next = milestones[nextIdx];
-      const key = (next.key || '').trim() || `${p.id}:m${nextIdx}`;
-      selectMilestone(p.id, key);
     }
 
     function onBeforeAfterChange(value) {
@@ -919,7 +1137,7 @@
 
       wrap.addEventListener('click', (e) => {
         if (document.getElementById('ba-layer')?.classList.contains('hidden')) return;
-        if (e.target.closest('#milestone-prev-btn, #milestone-next-btn, #baHandle, #baHandleBtn')) return;
+        if (e.target.closest('#baHandle, #baHandleBtn')) return;
         setFromClientX(e.clientX);
       });
 
@@ -1230,7 +1448,6 @@
       const p = PROJECTS.find(x => x.id === projectId);
       if (!p) return;
       renderMilestones(p);
-      renderMilestoneMedia(p);
     }
 
     function renderMilestones(p) {
@@ -1271,11 +1488,7 @@
                 <div class="font-bold leading-snug mt-0.5">${escapeHtml(m.title || 'Etappe')}</div>
               </div>
             </div>
-            ${m.text ? `<div class="text-xs text-slate-600 mt-2 line-clamp-2">${escapeHtml(m.text)}</div>` : ''}
-            <div class="mt-3 flex items-center justify-between">
-              <div class="text-[11px] text-slate-500">${isActive ? 'Aktiv' : 'Ansehen'}</div>
-              <div class="text-[11px] font-semibold ${isActive ? 'text-wb-primary2' : 'text-slate-600'}">Bild ↗</div>
-            </div>
+            ${m.text ? `<div class="text-xs text-slate-600 mt-2 line-clamp-3">${escapeHtml(m.text)}</div>` : ''}
           </div>
         `;
         wrap.appendChild(btn);
@@ -1287,21 +1500,43 @@
     }
 
     function readAloud() {
-      if (!activeProjectId) return;
+      if (APP_MODE !== 'citizen' || !activeProjectId) return;
       const p = PROJECTS.find(x => x.id === activeProjectId);
       if (!p) return;
 
-      const text = [
+      const pm = progressMeta(p.progress);
+      const progressParts = [
+        pm.label,
+        Number.isFinite(p.progressPercent) ? `${p.progressPercent} Prozent` : ''
+      ].filter(Boolean).join(', ');
+
+      const milestoneText = (p.milestones || [])
+        .map(m => [m.date, m.title, m.text].filter(Boolean).join(' – '))
+        .filter(Boolean)
+        .join('; ');
+
+      const nextMs = [p.nextMilestone, p.nextMilestoneDate].filter(Boolean).join(', ');
+      const dates = [p.start, p.end].filter(Boolean).join(' bis ');
+
+      const parts = [
         p.title,
+        p.address ? `Adresse: ${p.address}.` : '',
         p.category ? `Kategorie: ${p.category}.` : '',
         p.status ? `Status: ${p.status}.` : '',
-        p.short ? p.short : '',
-        p.traffic ? `Verkehr: ${p.traffic}` : ''
-      ].filter(Boolean).join(' ');
+        progressParts ? `Baufortschritt: ${progressParts}.` : '',
+        nextMs ? `Nächster Schritt: ${nextMs}.` : '',
+        p.short ? `Kurzbeschreibung: ${p.short}` : '',
+        p.why ? `Warum: ${p.why}` : '',
+        p.traffic ? `Verkehr und Einschränkungen: ${p.traffic}` : '',
+        milestoneText ? `Projektphasen: ${milestoneText}.` : '',
+        Number.isFinite(p.budgetEUR) ? `Budget: ${formatEUR(p.budgetEUR)}.` : '',
+        dates ? `Zeitraum: ${dates}.` : '',
+        p.trades?.length ? `Gewerke: ${p.trades.join(', ')}.` : ''
+      ].filter(Boolean);
 
       try {
         window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
+        const u = new SpeechSynthesisUtterance(parts.join(' '));
         u.lang = 'de-DE';
         window.speechSynthesis.speak(u);
       } catch {}
@@ -1478,20 +1713,28 @@
 
     function applyAdminOverrides() {
       const overrides = getAdminOverrides();
+      const deleted = new Set(getAdminDeletedIds());
+      const newProjects = getAdminNewProjects();
+      const baseIds = new Set(TABLE_ROWS.map(r => r.id));
+      newProjects.forEach(row => {
+        if (!deleted.has(row.id) && !baseIds.has(row.id)) {
+          TABLE_ROWS.push(row);
+          baseIds.add(row.id);
+        }
+      });
+      TABLE_ROWS = TABLE_ROWS.filter(r => !deleted.has(r.id));
       TABLE_ROWS.forEach((row, i) => {
         const o = overrides[row.id];
         if (o) TABLE_ROWS[i] = { ...row, ...o };
       });
+      TABLE_ROWS.forEach((row, i) => {
+        const o = overrides[row.id];
+        if (!o?.progress && row.status) {
+          TABLE_ROWS[i] = { ...TABLE_ROWS[i], progress: ampelFromStatus(row.status) };
+        }
+      });
       DATA.table.rows = TABLE_ROWS;
       syncProjectsFromRows();
-    }
-
-    function ampelFromPercent(pct) {
-      const n = Number(pct);
-      if (!Number.isFinite(n)) return 'gelb';
-      if (n >= 67) return 'grün';
-      if (n >= 34) return 'gelb';
-      return 'rot';
     }
 
     function progressBarClass(progress) {
@@ -1510,8 +1753,17 @@
       const overrides = getAdminOverrides();
       overrides[projectId] = { ...(overrides[projectId] || {}), ...patch };
       setAdminOverrides(overrides);
+      if (isAdminCreatedProject(projectId)) {
+        const newProjects = getAdminNewProjects();
+        const ni = newProjects.findIndex(r => r.id === projectId);
+        if (ni >= 0) {
+          newProjects[ni] = { ...newProjects[ni], ...patch };
+          setAdminNewProjects(newProjects);
+        }
+      }
       syncProjectsFromRows();
       renderAdminAmpelDonut();
+      renderAdminYearSpending();
       renderAdminUpcomingDates();
       renderAdminActivityPanels();
       if (!opts.skipCardRender) updateAdminProjectCard(projectId);
@@ -1519,7 +1771,8 @@
 
     function onAdminProgressPercent(projectId, value) {
       const pct = Math.max(0, Math.min(100, Number(value)));
-      const ampel = ampelFromPercent(pct);
+      const row = TABLE_ROWS.find(r => r.id === projectId);
+      const ampel = row ? (row.progress || 'gelb') : 'gelb';
       const label = document.getElementById(`admin-pct-label-${projectId}`);
       const bar = document.getElementById(`admin-bar-${projectId}`);
       if (label) label.textContent = `${pct}%`;
@@ -1527,7 +1780,7 @@
         bar.style.width = `${pct}%`;
         bar.className = `h-full rounded-full transition-all ${progressBarClass(ampel)}`;
       }
-      updateAdminProject(projectId, { progressPercent: pct, progress: ampel }, { skipCardRender: true });
+      updateAdminProject(projectId, { progressPercent: pct }, { skipCardRender: true });
     }
 
     function onAdminFieldChange(projectId, key, value) {
@@ -1538,12 +1791,20 @@
       }
       if (key === 'progress') {
         patch.progress = value;
+        if (value === 'grün' || value === 'gruen') patch.progressPercent = 100;
+        else if (value === 'gelb') patch.progressPercent = Math.max(35, Number(TABLE_ROWS.find(r => r.id === projectId)?.progressPercent) || 35);
+        else patch.progressPercent = 0;
       } else if (key === 'nextMilestone') {
         patch.nextMilestone = value;
       } else if (key === 'nextMilestoneDate') {
         patch.nextMilestoneDate = value;
       } else if (key === 'status') {
         patch.status = value;
+        const ampel = ampelFromStatus(value);
+        patch.progress = ampel;
+        if (ampel === 'grün') patch.progressPercent = 100;
+        else if (ampel === 'gelb' && !(Number(TABLE_ROWS.find(r => r.id === projectId)?.progressPercent) > 0)) patch.progressPercent = 35;
+        else if (ampel === 'rot') patch.progressPercent = 0;
       } else if (key === 'internalUrgency') {
         patch.internalUrgency = value;
       } else if (key === 'internalResponsibility') {
@@ -1567,10 +1828,14 @@
       if (!confirm('Alle Verwaltungsänderungen im Browser zurücksetzen?')) return;
       localStorage.removeItem(ADMIN_OVERRIDES_KEY);
       localStorage.removeItem(ADMIN_ACTIVITY_KEY);
+      localStorage.removeItem(ADMIN_NEW_PROJECTS_KEY);
+      localStorage.removeItem(ADMIN_DELETED_KEY);
+      adminActivitySelectedTab = null;
+      adminActivityExpanded = false;
       if (BASE_ROWS) {
         TABLE_ROWS = JSON.parse(JSON.stringify(BASE_ROWS));
         DATA.table.rows = TABLE_ROWS;
-        syncProjectsFromRows();
+        applyAdminOverrides();
       }
       seedAdminActivityFromProjects();
       renderAdmin();
@@ -1607,13 +1872,18 @@
       if (APP_MODE === 'admin') renderAdminActivityPanels();
     }
 
-    function isProgressCompleted(progress, pct) {
+    function isProgressCompleted(progress, pct, status) {
       const pr = (progress || '').toLowerCase();
-      return pr === 'grün' || pr === 'gruen' || (Number(pct) || 0) >= 75;
+      if (pr === 'grün' || pr === 'gruen') return true;
+      return /abgeschlossen|fertiggestellt|beendet/i.test(status || '');
     }
 
     function isStartedStatus(status) {
-      return /bau|laufend|umsetzung|in planung/i.test(status || '');
+      return /bau|laufend|umsetzung|ausführung|ausschreibung|angefangen|begonnen/i.test(status || '');
+    }
+
+    function isPlanningStatus(status) {
+      return /planung|konzept|genehmigung|vorbereitung/i.test(status || '');
     }
 
     function logAdminProjectChanges(projectId, patch, oldRow) {
@@ -1635,21 +1905,21 @@
         });
       }
 
-      const wasCompleted = isProgressCompleted(oldProg, oldPct);
-      const nowCompleted = isProgressCompleted(newProg, newPct);
-      if (nowCompleted && !wasCompleted || (newPct >= 75 && oldPct < 75)) {
+      const wasCompleted = isProgressCompleted(oldProg, oldPct, oldStatus);
+      const nowCompleted = isProgressCompleted(newProg, newPct, newStatus);
+      if (nowCompleted && !wasCompleted) {
         pushAdminActivity({
           type: 'completed',
           projectId,
           title,
-          detail: `Fortschritt ${newPct}% · Ampel ${progressMeta(newProg).label}`
+          detail: `Abgeschlossen · ${newStatus || progressMeta(newProg).label}`
         });
       }
 
-      const startedByStatus = patch.status !== undefined && isStartedStatus(newStatus) && !isStartedStatus(oldStatus);
-      const startedByProgress = (patch.progressPercent !== undefined && oldPct === 0 && newPct > 0) ||
-        (patch.progress !== undefined && oldProg === 'rot' && (newProg === 'gelb' || newProg === 'grün' || newProg === 'gruen'));
-      if (startedByStatus || startedByProgress) {
+      const startedByStatus = patch.status !== undefined && isStartedStatus(newStatus) && !isStartedStatus(oldStatus) && !isPlanningStatus(newStatus);
+      const startedByProgress = patch.progress !== undefined && (oldProg === 'rot' || isPlanningStatus(oldStatus)) && (newProg === 'gelb' || newProg === 'grün' || newProg === 'gruen');
+      const startedByPct = patch.progressPercent !== undefined && oldPct === 0 && newPct > 0 && !isPlanningStatus(newStatus);
+      if (startedByStatus || startedByProgress || startedByPct) {
         pushAdminActivity({
           type: 'started',
           projectId,
@@ -1662,7 +1932,7 @@
     function seedAdminActivityFromProjects() {
       const now = Date.now();
       const completed = [...PROJECTS]
-        .filter(p => isProgressCompleted(p.progress, p.progressPercent))
+        .filter(p => isProgressCompleted(p.progress, p.progressPercent, p.status))
         .sort((a, b) => (b.progressPercent || 0) - (a.progressPercent || 0));
       const started = PROJECTS.filter(p => isStartedStatus(p.status) || (p.progressPercent || 0) > 0);
       const statusProjects = [...PROJECTS];
@@ -1712,15 +1982,12 @@
       });
     }
 
-    function renderActivityList(containerId, type, emptyMsg) {
-      const wrap = document.getElementById(containerId);
-      if (!wrap) return;
+    function renderActivityListHtml(type, emptyMsg) {
       const items = getAdminActivity().filter(a => a.type === type).slice(0, 6);
       if (!items.length) {
-        wrap.innerHTML = `<div class="text-xs text-slate-500">${escapeHtml(emptyMsg)}</div>`;
-        return;
+        return `<div class="text-xs text-slate-500">${escapeHtml(emptyMsg)}</div>`;
       }
-      wrap.innerHTML = items.map(it => `
+      return items.map(it => `
         <div class="rounded-lg border border-slate-200 bg-slate-50/50 p-2.5">
           <div class="text-xs font-semibold text-slate-900 leading-snug">${escapeHtml(it.title || '—')}</div>
           <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(it.detail || '')}</div>
@@ -1729,10 +1996,55 @@
       `).join('');
     }
 
+    const ADMIN_ACTIVITY_EMPTY = {
+      completed: 'Noch keine Fertigstellungen erfasst.',
+      started: 'Noch keine begonnenen Projekte erfasst.',
+      status: 'Noch keine Statusänderungen erfasst.'
+    };
+
+    function selectAdminActivityTab(type) {
+      if (adminActivitySelectedTab === type && adminActivityExpanded) {
+        adminActivityExpanded = false;
+      } else {
+        adminActivitySelectedTab = type;
+        adminActivityExpanded = true;
+      }
+      renderAdminActivityPanels();
+    }
+
     function renderAdminActivityPanels() {
-      renderActivityList('adminActivityCompleted', 'completed', 'Noch keine Fertigstellungen erfasst.');
-      renderActivityList('adminActivityStarted', 'started', 'Noch keine begonnenen Projekte erfasst.');
-      renderActivityList('adminActivityStatus', 'status', 'Noch keine Statusänderungen erfasst.');
+      const tabsEl = document.getElementById('adminActivityTabs');
+      const panelEl = document.getElementById('adminActivityPanel');
+      const contentEl = document.getElementById('adminActivityContent');
+      if (!tabsEl || !panelEl || !contentEl) return;
+
+      tabsEl.innerHTML = ADMIN_ACTIVITY_TABS.map(tab => {
+        const selected = adminActivitySelectedTab === tab.type;
+        const expanded = selected && adminActivityExpanded;
+        return `
+          <button type="button" onclick="selectAdminActivityTab('${escapeAttr(tab.type)}')"
+            class="text-xs font-semibold rounded-lg px-3 py-2 border transition-colors ${
+              expanded
+                ? 'bg-wb-primary text-white border-wb-primary'
+                : selected
+                  ? 'bg-wb-soft text-wb-primary2 border-wb-primary/30'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
+            }"
+            aria-expanded="${expanded}">
+            ${escapeHtml(tab.label)}${selected && !expanded ? ' ▾' : ''}${expanded ? ' ▴' : ''}
+          </button>
+        `;
+      }).join('');
+
+      if (!adminActivitySelectedTab || !adminActivityExpanded) {
+        panelEl.classList.add('hidden');
+        contentEl.innerHTML = '';
+        return;
+      }
+
+      panelEl.classList.remove('hidden');
+      const type = adminActivitySelectedTab;
+      contentEl.innerHTML = renderActivityListHtml(type, ADMIN_ACTIVITY_EMPTY[type] || 'Keine Einträge.');
     }
 
     function getAmpelCounts() {
@@ -1779,7 +2091,7 @@
           progress: p.progress
         }))
         .sort((a, b) => parseDateHint(a.date) - parseDateHint(b.date))
-        .slice(0, 8);
+        .slice(0, 3);
     }
 
     function renderAdminAmpelDonut() {
@@ -1793,35 +2105,85 @@
       const grunDeg = (grun / total) * 360;
       const gelbDeg = (gelb / total) * 360;
       const rotStart = grunDeg + gelbDeg;
+      const grunW = grunPct;
+      const gelbW = gelbPct;
+      const rotW = rotPct;
       wrap.innerHTML = `
-        <div class="flex items-center gap-5">
-          <div class="relative w-28 h-28 shrink-0">
-            <div class="w-full h-full rounded-full"
-              style="background: conic-gradient(#10b981 0deg ${grunDeg}deg, #fbbf24 ${grunDeg}deg ${grunDeg + gelbDeg}deg, #ef4444 ${rotStart}deg 360deg);"></div>
-            <div class="absolute inset-[18%] rounded-full bg-white border border-slate-100 flex flex-col items-center justify-center shadow-sm">
-              <span class="text-xl font-bold text-slate-900">${total}</span>
-              <span class="text-[10px] text-slate-500">Projekte</span>
+        <div class="w-full space-y-5">
+          <div class="h-10 md:h-12 rounded-xl overflow-hidden flex w-full shadow-inner bg-slate-100" role="img" aria-label="Ampel-Verteilung aller Projekte">
+            ${grun > 0 ? `<div class="h-full bg-emerald-500 transition-all" style="width:${grunW}%"></div>` : ''}
+            ${gelb > 0 ? `<div class="h-full bg-amber-400 transition-all" style="width:${gelbW}%"></div>` : ''}
+            ${rot > 0 ? `<div class="h-full bg-red-500 transition-all" style="width:${rotW}%"></div>` : ''}
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
+            <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 flex items-center gap-4">
+              <div class="relative w-16 h-16 shrink-0">
+                <div class="w-full h-full rounded-full" style="background: conic-gradient(#10b981 ${grunDeg}deg, #e2e8f0 0);"></div>
+                <div class="absolute inset-[22%] rounded-full bg-white border border-emerald-100 flex items-center justify-center text-sm font-bold text-emerald-700">${grun}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-emerald-800">Grün · abgeschlossen</div>
+                <div class="text-2xl font-bold text-emerald-900 mt-0.5">${grunPct}%</div>
+                <div class="text-[11px] text-emerald-700/80">${grun} von ${total} Projekten</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-amber-200 bg-amber-50/60 p-4 flex items-center gap-4">
+              <div class="relative w-16 h-16 shrink-0">
+                <div class="w-full h-full rounded-full" style="background: conic-gradient(#fbbf24 ${gelbDeg}deg, #e2e8f0 0);"></div>
+                <div class="absolute inset-[22%] rounded-full bg-white border border-amber-100 flex items-center justify-center text-sm font-bold text-amber-800">${gelb}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-amber-900">Gelb · begonnen</div>
+                <div class="text-2xl font-bold text-amber-900 mt-0.5">${gelbPct}%</div>
+                <div class="text-[11px] text-amber-800/80">${gelb} von ${total} Projekten</div>
+              </div>
+            </div>
+            <div class="rounded-xl border border-red-200 bg-red-50/60 p-4 flex items-center gap-4">
+              <div class="relative w-16 h-16 shrink-0">
+                <div class="w-full h-full rounded-full" style="background: conic-gradient(#ef4444 ${360 - grunDeg - gelbDeg}deg, #e2e8f0 0);"></div>
+                <div class="absolute inset-[22%] rounded-full bg-white border border-red-100 flex items-center justify-center text-sm font-bold text-red-700">${rot}</div>
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs font-semibold text-red-800">Rot · Planung</div>
+                <div class="text-2xl font-bold text-red-900 mt-0.5">${rotPct}%</div>
+                <div class="text-[11px] text-red-700/80">${rot} von ${total} Projekten</div>
+              </div>
             </div>
           </div>
-          <div class="space-y-2 text-sm min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-2 text-slate-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0"></span> Grün
-              </span>
-              <span class="font-semibold text-slate-900">${grunPct}% <span class="text-slate-400 font-normal">(${grun})</span></span>
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pt-2 border-t border-slate-100">
+            <div class="flex items-center gap-5">
+              <div class="relative w-24 h-24 shrink-0">
+                <div class="w-full h-full rounded-full"
+                  style="background: conic-gradient(#10b981 0deg ${grunDeg}deg, #fbbf24 ${grunDeg}deg ${grunDeg + gelbDeg}deg, #ef4444 ${rotStart}deg 360deg);"></div>
+                <div class="absolute inset-[18%] rounded-full bg-white border border-slate-100 flex flex-col items-center justify-center shadow-sm">
+                  <span class="text-xl font-bold text-slate-900">${total}</span>
+                  <span class="text-[10px] text-slate-500">Projekte</span>
+                </div>
+              </div>
+              <div class="text-sm text-slate-600">
+                <span class="font-semibold text-slate-900">Gesamtübersicht</span>
+                <span class="block text-xs text-slate-500 mt-0.5">Verteilung nach Projektphase</span>
+              </div>
             </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-2 text-slate-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span> Gelb
-              </span>
-              <span class="font-semibold text-slate-900">${gelbPct}% <span class="text-slate-400 font-normal">(${gelb})</span></span>
-            </div>
-            <div class="flex items-center justify-between gap-2">
-              <span class="inline-flex items-center gap-2 text-slate-700">
-                <span class="w-2.5 h-2.5 rounded-full bg-red-500 shrink-0"></span> Rot
-              </span>
-              <span class="font-semibold text-slate-900">${rotPct}% <span class="text-slate-400 font-normal">(${rot})</span></span>
-            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAdminYearSpending() {
+      const wrap = document.getElementById('adminYearSpending');
+      if (!wrap) return;
+      const { year, total, count } = getCurrentYearSpending();
+      const projectCount = PROJECTS.filter(p => projectActiveInYear(p, year)).length;
+      wrap.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold text-slate-900">Gesamtausgaben ${year}</div>
+            <div class="text-xs text-slate-500 mt-0.5">Summe „bereits geflossen“ für ${projectCount} Projekt${projectCount === 1 ? '' : 'e'} im Jahreszeitraum.</div>
+          </div>
+          <div class="text-right">
+            <div class="text-2xl md:text-3xl font-bold text-wb-primary2">${escapeHtml(formatEUR(total))}</div>
+            <div class="text-[11px] text-slate-500 mt-1">${count} Projekt${count === 1 ? '' : 'e'} mit erfassten Ausgaben</div>
           </div>
         </div>
       `;
@@ -1831,11 +2193,7 @@
       const wrap = document.getElementById('adminUpcomingDates');
       if (!wrap) return;
       const items = getUpcomingAdminDates();
-      if (!items.length) {
-        wrap.innerHTML = '<div class="text-xs text-slate-500">Keine Termine hinterlegt.</div>';
-        return;
-      }
-      wrap.innerHTML = items.map(it => {
+      const cards = items.map(it => {
         const pm = progressMeta(it.progress);
         const urg = it.urgency === 'hoch'
           ? 'bg-red-50 text-red-700 border-red-100'
@@ -1843,15 +2201,15 @@
             ? 'bg-slate-50 text-slate-600 border-slate-200'
             : 'bg-amber-50 text-amber-800 border-amber-100';
         return `
-          <div class="rounded-lg border border-slate-200 p-2.5">
+          <div class="rounded-xl border border-slate-200 p-3 md:p-4 h-full flex flex-col">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-xs font-semibold text-slate-900 leading-snug">${escapeHtml(it.title || '—')}</div>
-                <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(it.milestone)}</div>
+                <div class="text-sm font-semibold text-slate-900 leading-snug">${escapeHtml(it.title || '—')}</div>
+                <div class="text-xs text-slate-600 mt-1">${escapeHtml(it.milestone)}</div>
               </div>
               <span class="shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded border ${urg}">${escapeHtml(it.urgency)}</span>
             </div>
-            <div class="mt-2 flex items-center justify-between gap-2 text-[11px]">
+            <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
               <span class="font-semibold text-wb-primary2">${escapeHtml(it.date)}</span>
               <span class="inline-flex items-center gap-1 text-slate-500">
                 <span class="w-2 h-2 rounded-full ${pm.dot}"></span> ${escapeHtml(pm.label)}
@@ -1859,12 +2217,22 @@
             </div>
           </div>
         `;
-      }).join('');
+      });
+      const placeholderText = items.length === 0 ? 'Keine Termine hinterlegt' : 'Kein weiterer Termin';
+      while (cards.length < 3) {
+        cards.push(`
+          <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/50 p-3 md:p-4 h-full flex items-center justify-center min-h-[120px]">
+            <span class="text-xs text-slate-400">${placeholderText}</span>
+          </div>
+        `);
+      }
+      wrap.innerHTML = cards.slice(0, 3).join('');
     }
 
     function renderAdminOverview() {
       renderAdminActivityPanels();
       renderAdminAmpelDonut();
+      renderAdminYearSpending();
       renderAdminUpcomingDates();
     }
 
@@ -1883,10 +2251,15 @@
               <h2 class="font-bold text-slate-900 leading-snug mt-0.5">${escapeHtml(p.icon || '🏗️')} ${escapeHtml(p.title || '—')}</h2>
               <div class="text-xs text-slate-500 mt-1">${escapeHtml(p.address || '—')}</div>
             </div>
-            <span class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded-full border border-slate-200 bg-slate-50">
-              <span class="w-2.5 h-2.5 rounded-full ${pm.dot}"></span>
-              ${escapeHtml(pm.label)}
-            </span>
+            <div class="shrink-0 flex flex-col items-end gap-2">
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2 py-1 rounded-full border border-slate-200 bg-slate-50">
+                <span class="w-2.5 h-2.5 rounded-full ${pm.dot}"></span>
+                ${escapeHtml(pm.label)}
+              </span>
+              <button type="button" onclick="deleteAdminProject('${escapeAttr(p.id)}')"
+                class="text-[11px] font-semibold text-red-600 border border-red-200 bg-red-50 rounded-lg px-2 py-1 hover:bg-red-100"
+                title="Projekt entfernen">${isAdminCreatedProject(p.id) ? 'Projekt entfernen' : 'Aus Liste ausblenden'}</button>
+            </div>
           </div>
 
           <div class="mt-4">
@@ -1902,12 +2275,13 @@
               oninput="onAdminProgressPercent('${escapeAttr(p.id)}', this.value)" />
             <div class="mt-2 grid grid-cols-3 gap-2">
               <button type="button" onclick="onAdminFieldChange('${escapeAttr(p.id)}', 'progress', 'rot')"
-                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${p.progress === 'rot' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white hover:bg-slate-50'}">● Rot</button>
+                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${p.progress === 'rot' ? 'bg-red-50 border-red-200 text-red-700' : 'bg-white hover:bg-slate-50'}">● Rot · Planung</button>
               <button type="button" onclick="onAdminFieldChange('${escapeAttr(p.id)}', 'progress', 'gelb')"
-                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${p.progress === 'gelb' ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-white hover:bg-slate-50'}">● Gelb</button>
+                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${p.progress === 'gelb' ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-white hover:bg-slate-50'}">● Gelb · begonnen</button>
               <button type="button" onclick="onAdminFieldChange('${escapeAttr(p.id)}', 'progress', 'grün')"
-                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${(p.progress === 'grün' || p.progress === 'gruen') ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-white hover:bg-slate-50'}">● Grün</button>
+                class="text-xs font-semibold rounded-lg px-2 py-1.5 border border-slate-200 ${(p.progress === 'grün' || p.progress === 'gruen') ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-white hover:bg-slate-50'}">● Grün · fertig</button>
             </div>
+            <p class="mt-2 text-[10px] text-slate-500">Ampel folgt dem Projektstatus oder kann manuell gesetzt werden.</p>
           </div>
 
           <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
